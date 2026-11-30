@@ -34,7 +34,7 @@
   <g transform="translate(20 56)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">PRS MERGED</text>
-    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">224</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">222</text>
     <text x="16" y="72" font-size="10.5" fill="#6b7689">all time</text>
   </g>
   <g transform="translate(228 56)">
@@ -46,26 +46,26 @@
   <g transform="translate(436 56)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">ISSUES OPENED</text>
-    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">424</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">423</text>
     <text x="16" y="72" font-size="10.5" fill="#6b7689">all time</text>
   </g>
   <g transform="translate(644 56)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">CONTRIBUTED TO</text>
-    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">55</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">31</text>
     <text x="16" y="72" font-size="10.5" fill="#6b7689">repositories</text>
   </g>
   <g transform="translate(20 152)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">BEST DAY</text>
-    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">2,007</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">2,011</text>
     <text x="16" y="72" font-size="10.5" fill="#6b7689">Nov 29, 2026</text>
   </g>
   <g transform="translate(228 152)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">BUSIEST DAY</text>
     <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">SUN</text>
-    <text x="16" y="72" font-size="10.5" fill="#6b7689">avg 49.5 a day</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">avg 49.6 a day</text>
   </g>
   <g transform="translate(436 152)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
