@@ -14,7 +14,7 @@
 
 <img src="assets/pixel-room.svg" width="860" alt="Pixel art: coding with a cat, coffee and a cyber city outside; reacts to the time and today's activity"/>
 
-<img src="assets/commit-city.svg" width="860" alt="Commit City: this year's commits as an isometric city"/>
+<img src="assets/commit-city.svg" width="860" alt="Commit City: one tower per day of contributions this year"/>
 
 ### ✦ The Collection ✦
 

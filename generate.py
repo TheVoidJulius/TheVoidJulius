@@ -19,6 +19,7 @@ from pathlib import Path
 
 from extras import (all_languages, badges_svg, day_stats, fetch_achievements, heatmap_svg,
                     languages_svg, stats_deck_svg)
+from city import city_svg
 from pixel_room import pixel_room_svg
 from theme import FONT, MONO, foil_defs
 
@@ -404,7 +405,7 @@ def readme(u, cards):
 
 <img src="assets/pixel-room.svg" width="860" alt="Pixel art: coding with a cat, coffee and a cyber city outside; reacts to the time and today's activity"/>
 
-<img src="assets/commit-city.svg" width="860" alt="Commit City: this year's commits as an isometric city"/>
+<img src="assets/commit-city.svg" width="860" alt="Commit City: one tower per day of contributions this year"/>
 
 ### ✦ The Collection ✦
 
@@ -456,6 +457,7 @@ def main():
     by_date = {d["date"]: d["contributionCount"] for d in days}
     today = by_date.get(ist.date().isoformat(), year_days[-1]["contributionCount"] if year_days else 0)
     (assets / "pixel-room.svg").write_text(pixel_room_svg(ist.hour, today), encoding="utf-8")
+    (assets / "commit-city.svg").write_text(city_svg(days, ist.date().isoformat()), encoding="utf-8")
 
     deck = day_stats(days, year_days)
     deck.update({

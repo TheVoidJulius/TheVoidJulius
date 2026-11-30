@@ -5,7 +5,7 @@ on:
     - cron: "7 */2 * * *"   # every 2 hours
   workflow_dispatch:
   push:
-    paths: ["generate.py", "pixel_room.py", "extras.py", "theme.py", "scripts/update_city.py"]
+    paths: ["generate.py", "pixel_room.py", "extras.py", "theme.py", "city.py"]
 
 permissions:
   contents: write
@@ -18,13 +18,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build Commit City
-        env:
-          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
-          PROFILE_LOGIN: ${{ github.repository_owner }}
-          PROFILE_REPO: ${{ github.repository }}
-          CITY_FULL_REFRESH: ${{ github.event_name != 'schedule' }}
-        run: python scripts/update_city.py || echo "commit city skipped"
       - name: Generate cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -33,5 +26,5 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets data
+          git add README.md assets
           git diff --cached --quiet || git commit -m "Refresh holo card" && git push
