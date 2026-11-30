@@ -78,8 +78,41 @@ def graphql():
     return res["data"]["user"]
 
 
-def streaks(weeks):
+HISTORY_QUERY = """
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
+    }
+  }
+}
+"""
+
+
+def all_days(weeks, created_at):
+    """The default calendar only covers the last year, which caps streaks at
+    ~365 days. Walk back a year at a time to the account's creation date."""
     days = [d for w in weeks for d in w["contributionDays"]]
+    start = dt.date.fromisoformat(created_at[:10])
+    first = dt.date.fromisoformat(days[0]["date"]) if days else dt.date.today()
+    while first > start:
+        frm = max(start, first - dt.timedelta(days=364))
+        body = json.dumps({"query": HISTORY_QUERY, "variables": {
+            "login": USER, "from": f"{frm}T00:00:00Z",
+            "to": f"{first - dt.timedelta(days=1)}T23:59:59Z"}}).encode()
+        res = json.loads(fetch("https://api.github.com/graphql", body))
+        if res.get("errors"):
+            break
+        weeks_ = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+        older = [d for w in weeks_ for d in w["contributionDays"] if d["date"] < str(first)]
+        if not older:
+            break
+        days = older + days
+        first = dt.date.fromisoformat(older[0]["date"])
+    return days
+
+
+def streaks(days):
     today = dt.date.today().isoformat()
     # Today's empty square doesn't break the streak yet.
     if days and days[-1]["date"] >= today and days[-1]["contributionCount"] == 0:
@@ -399,7 +432,7 @@ def main():
     u = graphql()
     repos = u["repositories"]["nodes"]
     cal = u["contributionsCollection"]["contributionCalendar"]
-    current, longest = streaks(cal["weeks"])
+    current, longest = streaks(all_days(cal["weeks"], u["createdAt"]))
     stats = {"total": cal["totalContributions"], "current": current, "longest": longest}
     stars = sum(r["stargazerCount"] for r in repos)
 
