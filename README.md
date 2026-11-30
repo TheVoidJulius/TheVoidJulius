@@ -2,9 +2,19 @@
 
 <img src="assets/holo-card.svg" width="860" alt="Pushkar Panwar · holo card"/>
 
+<img src="assets/stats-deck.svg" width="860" alt="Stats deck"/>
+
 <img src="assets/trophies.svg" width="860" alt="Trophy case"/>
 
-<img src="assets/pixel-room.svg" width="860" alt="Pixel art: late-night coding with a cat, coffee and a cyber city outside"/>
+<table>
+  <tr><td><img src="assets/badges.svg" width="410" alt="GitHub achievements"/></td><td><img src="assets/languages.svg" width="410" alt="Languages"/></td></tr>
+</table>
+
+<img src="assets/heatmap.svg" width="860" alt="Contribution heatmap"/>
+
+<img src="assets/pixel-room.svg" width="860" alt="Pixel art: coding with a cat, coffee and a cyber city outside; reacts to the time and today's activity"/>
+
+<img src="assets/commit-city.svg" width="860" alt="Commit City: this year's commits as an isometric city"/>
 
 ### ✦ The Collection ✦
 
@@ -14,6 +24,6 @@
   <tr><td><a href="https://github.com/TheVoidJulius/FOKUS.AI"><img src="assets/card-05.svg" width="410" alt="FOKUS.AI"/></a></td><td><a href="https://github.com/TheVoidJulius/utopia_ai"><img src="assets/card-06.svg" width="410" alt="utopia_ai"/></a></td></tr>
 </table>
 
-<sub><a href="https://github.com/TheVoidJulius">GitHub</a> · <a href="https://x.com/Pushkar3lg">X / Twitter</a> · cards re-foiled daily from live GitHub data</sub>
+<sub><a href="https://github.com/TheVoidJulius">GitHub</a> · <a href="https://x.com/Pushkar3lg">X / Twitter</a> · cards re-foiled every 2 hours from live GitHub data</sub>
 
 </div>

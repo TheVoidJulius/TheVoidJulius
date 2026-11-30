@@ -17,14 +17,15 @@ import urllib.request
 from html import escape
 from pathlib import Path
 
+from extras import (all_languages, badges_svg, day_stats, fetch_achievements, heatmap_svg,
+                    languages_svg, stats_deck_svg)
 from pixel_room import pixel_room_svg
+from theme import FONT, MONO, foil_defs
 
 USER = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GH_USER", "TheVoidJulius")
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 OUT = Path(__file__).resolve().parent
 CARD_COUNT = 6
-FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
-MONO = "'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace"
 
 QUERY = """
 query($login: String!) {
@@ -32,6 +33,8 @@ query($login: String!) {
     login name bio location avatarUrl createdAt twitterUsername
     followers { totalCount }
     pullRequests { totalCount }
+    mergedPRs: pullRequests(states: MERGED) { totalCount }
+    repositoriesContributedTo(includeUserRepositories: true, contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, REPOSITORY]) { totalCount }
     issues { totalCount }
     pinnedItems(first: 6, types: REPOSITORY) {
       nodes { ... on Repository { name } }
@@ -49,6 +52,7 @@ query($login: String!) {
     }
     contributionsCollection {
       totalCommitContributions
+      totalPullRequestReviewContributions
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
@@ -184,31 +188,6 @@ def rarity(stars):
     return "COMMON", "#9aa4b2"
 
 
-# Shared SVG defs: an animated foil gradient and a moving shine band.
-def foil_defs(uid, w, h):
-    return f"""
-    <linearGradient id="foil{uid}" x1="0" y1="0" x2="{w}" y2="{h}" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#00f5d4"/>
-      <stop offset=".25" stop-color="#4cc9f0"/>
-      <stop offset=".5" stop-color="#c77dff"/>
-      <stop offset=".75" stop-color="#f15bb5"/>
-      <stop offset="1" stop-color="#00f5d4"/>
-      <animateTransform attributeName="gradientTransform" type="rotate"
-        values="0 {w / 2} {h / 2};360 {w / 2} {h / 2}" dur="8s" repeatCount="indefinite"/>
-    </linearGradient>
-    <linearGradient id="shine{uid}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#fff" stop-opacity=".22"/>
-      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-      <animate attributeName="x1" values="-1.2;1" dur="4.5s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="-.2;2" dur="4.5s" repeatCount="indefinite"/>
-    </linearGradient>
-    <linearGradient id="bg{uid}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#121826"/>
-      <stop offset="1" stop-color="#0a0e17"/>
-    </linearGradient>"""
 
 
 def hero_svg(u, avatar_b64, langs, stats, stars, n_repos):
@@ -413,16 +392,26 @@ def readme(u, cards):
 
 <img src="assets/holo-card.svg" width="860" alt="{escape(u['name'] or login)} · holo card"/>
 
+<img src="assets/stats-deck.svg" width="860" alt="Stats deck"/>
+
 <img src="assets/trophies.svg" width="860" alt="Trophy case"/>
 
-<img src="assets/pixel-room.svg" width="860" alt="Pixel art: late-night coding with a cat, coffee and a cyber city outside"/>
+<table>
+  <tr><td><img src="assets/badges.svg" width="410" alt="GitHub achievements"/></td><td><img src="assets/languages.svg" width="410" alt="Languages"/></td></tr>
+</table>
+
+<img src="assets/heatmap.svg" width="860" alt="Contribution heatmap"/>
+
+<img src="assets/pixel-room.svg" width="860" alt="Pixel art: coding with a cat, coffee and a cyber city outside; reacts to the time and today's activity"/>
+
+<img src="assets/commit-city.svg" width="860" alt="Commit City: this year's commits as an isometric city"/>
 
 ### ✦ The Collection ✦
 
 <table>
 {rows}</table>
 
-<sub>{socials} · cards re-foiled daily from live GitHub data</sub>
+<sub>{socials} · cards re-foiled every 2 hours from live GitHub data</sub>
 
 </div>
 """
@@ -432,7 +421,9 @@ def main():
     u = graphql()
     repos = u["repositories"]["nodes"]
     cal = u["contributionsCollection"]["contributionCalendar"]
-    current, longest = streaks(all_days(cal["weeks"], u["createdAt"]))
+    days = all_days(cal["weeks"], u["createdAt"])
+    current, longest = streaks(days)
+    year_days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     stats = {"total": cal["totalContributions"], "current": current, "longest": longest}
     stars = sum(r["stargazerCount"] for r in repos)
 
@@ -461,7 +452,27 @@ def main():
         "Pull Requests": u["pullRequests"]["totalCount"],
         "Experience": age,
     }
-    (assets / "pixel-room.svg").write_text(pixel_room_svg(), encoding="utf-8")
+    ist = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)
+    by_date = {d["date"]: d["contributionCount"] for d in days}
+    today = by_date.get(ist.date().isoformat(), year_days[-1]["contributionCount"] if year_days else 0)
+    (assets / "pixel-room.svg").write_text(pixel_room_svg(ist.hour, today), encoding="utf-8")
+
+    deck = day_stats(days, year_days)
+    deck.update({
+        "merged": u["mergedPRs"]["totalCount"],
+        "reviews": u["contributionsCollection"]["totalPullRequestReviewContributions"],
+        "issues": u["issues"]["totalCount"],
+        "contributed_to": u["repositoriesContributedTo"]["totalCount"],
+        "since": u["createdAt"][:4],
+    })
+    (assets / "stats-deck.svg").write_text(stats_deck_svg(deck), encoding="utf-8")
+    (assets / "heatmap.svg").write_text(heatmap_svg(cal["weeks"], stats["total"], current), encoding="utf-8")
+    langs, n_langs = all_languages(repos)
+    (assets / "languages.svg").write_text(languages_svg(langs, n_langs), encoding="utf-8")
+    try:
+        (assets / "badges.svg").write_text(badges_svg(fetch_achievements(u["login"])), encoding="utf-8")
+    except Exception as e:  # keep the last good shelf if GitHub's page changes
+        print(f"badges skipped: {e}")
     (assets / "trophies.svg").write_text(trophy_svg(trophy_values), encoding="utf-8")
     cards = list(enumerate(featured, 1))
     for n, r in cards:

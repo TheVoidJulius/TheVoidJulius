@@ -38,23 +38,53 @@ def blink(values, dur, begin="0s"):
             f'begin="{begin}" repeatCount="indefinite"/>')
 
 
+# Sky moods, picked from the hour (IST) when the card is generated.
+PHASES = {
+    "night": {"sky": ["#0a0720", "#120b30", "#1c0f42", "#2a1356", "#3d1a68"],
+              "back": "#251a4a", "front": "#120d26", "lit": 1.0, "stars": True, "rain": True},
+    "dusk": {"sky": ["#2b1d5c", "#5a2a78", "#a8457c", "#e0705f", "#ffb36b"],
+             "back": "#4a2f6e", "front": "#24173f", "lit": .6, "stars": False, "rain": False},
+    "day": {"sky": ["#5fb8f5", "#78c4f7", "#93d0f9", "#b0ddfb", "#cfeafd"],
+            "back": "#7d8fb8", "front": "#4c5a82", "lit": .12, "stars": False, "rain": False},
+}
+
+
+def phase_for(hour):
+    if 7 <= hour < 17:
+        return "day"
+    if 5 <= hour < 7 or 17 <= hour < 19:
+        return "dusk"
+    return "night"
+
+
 # ---------------------------------------------------------------- window city
-def city():
+def city(phase="night"):
+    ph = PHASES[phase]
     rnd = random.Random(7)
     X0, Y0, X1, Y1 = 10, 10, 70, 50
     parts = [f'<clipPath id="win"><rect x="{X0}" y="{Y0}" width="{X1 - X0}" height="{Y1 - Y0}"/></clipPath>',
              '<g clip-path="url(#win)">']
     # sky bands
-    for i, c in enumerate(["#0a0720", "#120b30", "#1c0f42", "#2a1356", "#3d1a68"]):
+    for i, c in enumerate(ph["sky"]):
         parts.append(r(X0, Y0 + i * 8, X1 - X0, 8, c))
     # stars
     for _ in range(14):
         sx, sy = rnd.randint(X0, X1 - 1), rnd.randint(Y0, Y0 + 18)
-        parts.append(r(sx, sy, 1, 1, "#cfd8ff", "opacity=\".8\"",
-                       blink(".9;.2;.9", f"{rnd.uniform(2, 5):.1f}s", f"{rnd.uniform(0, 3):.1f}s")))
-    # moon
-    parts.append(r(58, 13, 5, 5, "#f3e9c6") + r(57, 14, 1, 3, "#f3e9c6") + r(63, 14, 1, 3, "#f3e9c6")
-                 + r(60, 14, 2, 2, "#ded2a8"))
+        if ph["stars"]:
+            parts.append(r(sx, sy, 1, 1, "#cfd8ff", "opacity=\".8\"",
+                           blink(".9;.2;.9", f"{rnd.uniform(2, 5):.1f}s", f"{rnd.uniform(0, 3):.1f}s")))
+    if phase == "night":  # moon
+        parts.append(r(58, 13, 5, 5, "#f3e9c6") + r(57, 14, 1, 3, "#f3e9c6") + r(63, 14, 1, 3, "#f3e9c6")
+                     + r(60, 14, 2, 2, "#ded2a8"))
+    else:  # sun (low and orange at dusk) + drifting clouds
+        sy = 13 if phase == "day" else 30
+        sun = "#fff3a0" if phase == "day" else "#ffcf6b"
+        parts.append(r(56, sy, 7, 7, sun) + r(55, sy + 1, 9, 5, sun) + r(57, sy - 1, 5, 9, sun))
+        for cx, cy, dur in [(14, 15, "40s"), (34, 20, "55s")]:
+            parts.append(
+                f'<g opacity=".85"><animateTransform attributeName="transform" type="translate" '
+                f'values="-30 0;70 0" dur="{dur}" repeatCount="indefinite"/>'
+                + r(cx, cy, 10, 2, "#ffffff") + r(cx + 2, cy - 1, 6, 1, "#ffffff") + "</g>")
 
     def skyline(color, base_h, var, lit_p, lit_colors, layer_seed):
         lr = random.Random(layer_seed)
@@ -71,7 +101,7 @@ def city():
                 out.append(r(ax, top - 5, 1, 1, "#ff3b6b", "", blink("1;.1;1", "1.6s", f"{lr.uniform(0, 1.5):.1f}s")))
             for wy in range(top + 2, Y1 - 1, 3):
                 for wx in range(x + 1, x + w - 1, 2):
-                    if lr.random() < lit_p:
+                    if lr.random() < lit_p * ph["lit"]:
                         c = lr.choice(lit_colors)
                         anim = blink("1;1;.15;1", f"{lr.uniform(3, 8):.1f}s", f"{lr.uniform(0, 4):.1f}s") \
                             if lr.random() < .15 else ""
@@ -79,8 +109,8 @@ def city():
             x += w + lr.randint(0, 1)
         return out
 
-    parts += skyline("#251a4a", 22, 12, .30, ["#5b4a9b", "#7d5fd0"], 3)
-    parts += skyline("#120d26", 12, 14, .45, ["#ffd166", "#3ef0ff", "#ff5ccf", "#ffe7a3"], 11)
+    parts += skyline(ph["back"], 22, 12, .30, ["#5b4a9b", "#7d5fd0"], 3)
+    parts += skyline(ph["front"], 12, 14, .45, ["#ffd166", "#3ef0ff", "#ff5ccf", "#ffe7a3"], 11)
 
     # neon signs on the front buildings
     parts.append(r(18, 34, 6, 2, "#ff2bd6", "", blink("1;1;.2;1;.2;1", "3s")))
@@ -96,7 +126,7 @@ def city():
             + "</g>")
 
     # rain
-    for i in range(26):
+    for i in range(26 if ph["rain"] else 0):
         rx = rnd.randint(X0 - 10, X1)
         ry = rnd.randint(Y0 - 10, Y1)
         d = f"{rnd.uniform(.7, 1.2):.2f}s"
@@ -118,8 +148,9 @@ def city():
 
 
 # ---------------------------------------------------------------- room
-def room():
+def room(phase="night", today=None):
     p = []
+    asleep = today == 0
     # wall + floor
     p.append(r(0, 0, W, FLOOR_Y, "#1b1533"))
     for x in range(0, W, 12):  # subtle wall panels
@@ -128,7 +159,7 @@ def room():
     p.append(r(0, FLOOR_Y, W, 1, "#3a2d5c"))
     for y in range(FLOOR_Y + 5, H, 5):
         p.append(r(0, y, W, 1, "#251c3c"))
-    p.append(city())
+    p.append(city(phase))
     # neon spill from the window
     p.append(r(2, 2, 76, 58, "#3ef0ff", 'opacity=".05"'))
     p.append(f'<polygon points="10,{FLOOR_Y} 70,{FLOOR_Y} 86,{H} 0,{H}" fill="#ff4fd8" opacity=".06"/>')
@@ -177,10 +208,15 @@ def room():
     p.append(r(119, 52, 6, 3, "#15151f") + r(115, 54, 14, 1, "#15151f"))
     code = [(2, 14, "#ff79c6"), (4, 20, "#8be9fd"), (4, 11, "#f1fa8c"), (6, 17, "#50fa7b"),
             (6, 9, "#bd93f9"), (4, 22, "#8be9fd"), (2, 8, "#ff79c6")]
+    if today is not None:  # live counter in the editor's title bar
+        code = code[:6]
+        p.append(f'<text x="106" y="33" font-family="Consolas, monospace" font-size="2.6" fill="#50fa7b" '
+                 f'shape-rendering="auto">today: {today:,} contributions</text>')
+    top = 35 if today is not None else 32
     n = len(code)
     for i, (indent, w, c) in enumerate(code):
         t0, t1 = i / (n + 2), (i + 1) / (n + 2)
-        p.append(f'<rect x="{106 + indent}" y="{32 + i * 2}" width="0" height="1" fill="{c}">'
+        p.append(f'<rect x="{106 + indent}" y="{top + i * 2}" width="0" height="1" fill="{c}">'
                  f'<animate attributeName="width" values="0;0;{w};{w};0" keyTimes="0;{t0:.3f};{t1:.3f};.97;1" '
                  f'dur="7s" repeatCount="indefinite"/></rect>')
     p.append(r(106, 47, 2, 1, "#e6e6e6", "", blink("1;1;0;0", "1s")))
@@ -219,12 +255,23 @@ def room():
         "CCcCCCCCC.",
         ".ww.ww.CC.",
     ], cat_pal, cx, cy))
-    for ex in (cx + 1, cx + 4):  # blink
-        p.append(r(ex, cy + 3, 1, 1, "#e08a3c", 'opacity="0"', blink("0;0;1;0", "4s")))
-    # zzz / heart bubble above the cat
-    p.append('<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.7;.9;1" '
-             'dur="6s" repeatCount="indefinite"/>'
-             + sprite([".P.P.", "PPPPP", "PPPPP", ".PPP.", "..P.."], {"P": "#ff4fd8"}, 151, 34) + "</g>")
+    if asleep:
+        # no contributions yet today: eyes shut, little z's drifting up
+        for ex in (cx + 1, cx + 4):
+            p.append(r(ex, cy + 3, 1, 1, "#b86a28"))
+        for i, (zx, size) in enumerate([(158, 2.6), (161, 3.2), (164, 3.8)]):
+            p.append(f'<text x="{zx}" y="40" font-family="Consolas, monospace" font-size="{size}" '
+                     f'fill="#cfd8ff" opacity="0" shape-rendering="auto">z'
+                     f'<animate attributeName="opacity" values="0;1;0" dur="3s" begin="{i * .8:.1f}s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="y" values="41;33" dur="3s" begin="{i * .8:.1f}s" repeatCount="indefinite"/>'
+                     f'</text>')
+    else:
+        for ex in (cx + 1, cx + 4):  # blink
+            p.append(r(ex, cy + 3, 1, 1, "#e08a3c", 'opacity="0"', blink("0;0;1;0", "4s")))
+        # heart bubble above the cat
+        p.append('<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.7;.9;1" '
+                 'dur="6s" repeatCount="indefinite"/>'
+                 + sprite([".P.P.", "PPPPP", "PPPPP", ".PPP.", "..P.."], {"P": "#ff4fd8"}, 151, 34) + "</g>")
 
     # chair
     p.append(r(78, 40, 4, 24, "#2a2a3d") + r(79, 41, 2, 22, "#38384f"))
@@ -278,12 +325,15 @@ def room():
     return "".join(p)
 
 
-def pixel_room_svg(caption="// pushing pixels in neo-delhi"):
+def pixel_room_svg(hour=22, today=None, caption=None):
+    phase = phase_for(hour)
+    if caption is None:
+        caption = f"// {hour:02d}:00 IST · pushing pixels in neo-delhi"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 {W} {H}" shape-rendering="crispEdges" role="img" aria-label="Pixel art: a developer coding at night with a cat and coffee, a cyber city outside the window">
   <title>late night build</title>
   <defs><clipPath id="frame"><rect width="{W}" height="{H}" rx="4"/></clipPath></defs>
   <g clip-path="url(#frame)">
-  {room()}
+  {room(phase, today)}
   <text x="{W - 4}" y="{H - 3}" font-family="Consolas, 'JetBrains Mono', monospace" font-size="3.2" fill="#8b7fc0" text-anchor="end" shape-rendering="auto">{caption}</text>
   </g>
 </svg>

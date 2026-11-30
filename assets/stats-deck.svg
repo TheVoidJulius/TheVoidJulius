@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="256" viewBox="0 0 860 256" role="img" aria-label="Stats deck">
+  <title>Stats deck</title>
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace; }
+  </style>
+  <defs>
+    <linearGradient id="foilS" x1="0" y1="0" x2="860" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00f5d4"/>
+      <stop offset=".25" stop-color="#4cc9f0"/>
+      <stop offset=".5" stop-color="#c77dff"/>
+      <stop offset=".75" stop-color="#f15bb5"/>
+      <stop offset="1" stop-color="#00f5d4"/>
+      <animateTransform attributeName="gradientTransform" type="rotate"
+        values="0 430.0 128.0;360 430.0 128.0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="shineS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <animate attributeName="x1" values="-1.2;1" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-.2;2" dur="4.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="bgS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121826"/>
+      <stop offset="1" stop-color="#0a0e17"/>
+    </linearGradient></defs>
+  <rect width="860" height="256" rx="22" fill="url(#bgS)"/>
+  <rect x="1" y="1" width="858" height="254" rx="21" fill="none" stroke="url(#foilS)" stroke-width="2"/>
+  <text x="24" y="38" class="mono" font-size="12" letter-spacing="3" fill="url(#foilS)">STATS DECK</text>
+  <text x="836" y="38" class="mono" font-size="10" letter-spacing="1" fill="#6b7689" text-anchor="end">live from GitHub</text>
+  <g transform="translate(20 56)">
+    <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
+    <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">PRS MERGED</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">224</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">all time</text>
+  </g>
+  <g transform="translate(228 56)">
+    <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
+    <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">CODE REVIEWS</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">7</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">in the last year</text>
+  </g>
+  <g transform="translate(436 56)">
+    <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
+    <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">ISSUES OPENED</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">424</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">all time</text>
+  </g>
+  <g transform="translate(644 56)">
+    <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
+    <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">CONTRIBUTED TO</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">55</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">repositories</text>
+  </g>
+  <g transform="translate(20 152)">
+    <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
+    <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">BEST DAY</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">2,007</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">Nov 29, 2026</text>
+  </g>
+  <g transform="translate(228 152)">
+    <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
+    <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">BUSIEST DAY</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">SUN</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">avg 49.5 a day</text>
+  </g>
+  <g transform="translate(436 152)">
+    <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
+    <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">DAILY AVERAGE</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">11.8</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">contributions, last year</text>
+  </g>
+  <g transform="translate(644 152)">
+    <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
+    <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">LIFETIME</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">4,463</text>
+    <text x="16" y="72" font-size="10.5" fill="#6b7689">contributions since 2025</text>
+  </g>
+  <rect width="860" height="256" rx="22" fill="url(#shineS)"/>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260" viewBox="0 0 420 260" role="img" aria-label="Languages">
+  <title>Languages</title>
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace; }
+  </style>
+  <defs>
+    <linearGradient id="foilD" x1="0" y1="0" x2="420" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00f5d4"/>
+      <stop offset=".25" stop-color="#4cc9f0"/>
+      <stop offset=".5" stop-color="#c77dff"/>
+      <stop offset=".75" stop-color="#f15bb5"/>
+      <stop offset="1" stop-color="#00f5d4"/>
+      <animateTransform attributeName="gradientTransform" type="rotate"
+        values="0 210.0 130.0;360 210.0 130.0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="shineD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <animate attributeName="x1" values="-1.2;1" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-.2;2" dur="4.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="bgD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121826"/>
+      <stop offset="1" stop-color="#0a0e17"/>
+    </linearGradient></defs>
+  <rect width="420" height="260" rx="22" fill="url(#bgD)"/>
+  <rect x="1" y="1" width="418" height="258" rx="21" fill="none" stroke="url(#foilD)" stroke-width="2"/>
+  <text x="24" y="38" class="mono" font-size="12" letter-spacing="3" fill="url(#foilD)">LANGUAGES</text>
+  <text x="396" y="38" class="mono" font-size="10" letter-spacing="1" fill="#6b7689" text-anchor="end">by code size</text>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#172033" stroke-width="24"/>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#3178c6" stroke-width="24" stroke-dasharray="184.0 230.7" stroke-dashoffset="-0.0" transform="rotate(-90 112 146)"><animate attributeName="stroke-dasharray" values="0 414.7;184.0 230.7" dur="1.4s" fill="freeze"/></circle>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#3572A5" stroke-width="24" stroke-dasharray="84.8 329.9" stroke-dashoffset="-186.0" transform="rotate(-90 112 146)"><animate attributeName="stroke-dasharray" values="0 414.7;84.8 329.9" dur="1.4s" fill="freeze"/></circle>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#878787" stroke-width="24" stroke-dasharray="40.7 374.0" stroke-dashoffset="-272.8" transform="rotate(-90 112 146)"><animate attributeName="stroke-dasharray" values="0 414.7;40.7 374.0" dur="1.4s" fill="freeze"/></circle>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#f1e05a" stroke-width="24" stroke-dasharray="30.4 384.3" stroke-dashoffset="-315.5" transform="rotate(-90 112 146)"><animate attributeName="stroke-dasharray" values="0 414.7;30.4 384.3" dur="1.4s" fill="freeze"/></circle>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#663399" stroke-width="24" stroke-dasharray="21.7 393.0" stroke-dashoffset="-347.9" transform="rotate(-90 112 146)"><animate attributeName="stroke-dasharray" values="0 414.7;21.7 393.0" dur="1.4s" fill="freeze"/></circle>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#e34c26" stroke-width="24" stroke-dasharray="15.0 399.7" stroke-dashoffset="-371.6" transform="rotate(-90 112 146)"><animate attributeName="stroke-dasharray" values="0 414.7;15.0 399.7" dur="1.4s" fill="freeze"/></circle>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#6E4C13" stroke-width="24" stroke-dasharray="13.8 400.9" stroke-dashoffset="-388.6" transform="rotate(-90 112 146)"><animate attributeName="stroke-dasharray" values="0 414.7;13.8 400.9" dur="1.4s" fill="freeze"/></circle>
+  <circle cx="112" cy="146" r="66" fill="none" stroke="#4a5568" stroke-width="24" stroke-dasharray="8.3 406.4" stroke-dashoffset="-404.4" transform="rotate(-90 112 146)"><animate attributeName="stroke-dasharray" values="0 414.7;8.3 406.4" dur="1.4s" fill="freeze"/></circle>
+  <circle cx="112" cy="146" r="82.0" fill="none" stroke="url(#foilD)" stroke-width="1" opacity=".6"/>
+  <text x="112" y="150" class="mono" font-size="30" font-weight="700" fill="url(#foilD)" text-anchor="middle">9</text>
+  <text x="112" y="168" class="mono" font-size="9" letter-spacing="2" fill="#8b95a7" text-anchor="middle">LANGUAGES</text>
+  <rect x="218" y="63" width="10" height="10" rx="2" fill="#3178c6"/><text x="236" y="72" class="mono" font-size="11.5" fill="#d7dde8">TypeScript</text><text x="396" y="72" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">44.9%</text>
+  <rect x="218" y="85" width="10" height="10" rx="2" fill="#3572A5"/><text x="236" y="94" class="mono" font-size="11.5" fill="#d7dde8">Python</text><text x="396" y="94" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">20.9%</text>
+  <rect x="218" y="107" width="10" height="10" rx="2" fill="#878787"/><text x="236" y="116" class="mono" font-size="11.5" fill="#d7dde8">Hack</text><text x="396" y="116" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">10.3%</text>
+  <rect x="218" y="129" width="10" height="10" rx="2" fill="#f1e05a"/><text x="236" y="138" class="mono" font-size="11.5" fill="#d7dde8">JavaScript</text><text x="396" y="138" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">7.8%</text>
+  <rect x="218" y="151" width="10" height="10" rx="2" fill="#663399"/><text x="236" y="160" class="mono" font-size="11.5" fill="#d7dde8">CSS</text><text x="396" y="160" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">5.7%</text>
+  <rect x="218" y="173" width="10" height="10" rx="2" fill="#e34c26"/><text x="236" y="182" class="mono" font-size="11.5" fill="#d7dde8">HTML</text><text x="396" y="182" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">4.1%</text>
+  <rect x="218" y="195" width="10" height="10" rx="2" fill="#6E4C13"/><text x="236" y="204" class="mono" font-size="11.5" fill="#d7dde8">Assembly</text><text x="396" y="204" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">3.8%</text>
+  <rect x="218" y="217" width="10" height="10" rx="2" fill="#4a5568"/><text x="236" y="226" class="mono" font-size="11.5" fill="#d7dde8">Other</text><text x="396" y="226" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">2.5%</text>
+  <rect width="420" height="260" rx="22" fill="url(#shineD)"/>
+</svg>
