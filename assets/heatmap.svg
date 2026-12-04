@@ -520,9 +520,10 @@
     <rect x="828" y="96" width="12" height="12" rx="3" fill="#3ef0ff"><title>69 on 2026-12-01</title></rect>
     <rect x="828" y="111" width="12" height="12" rx="3" fill="#0f5060"><title>1 on 2026-12-02</title></rect>
     <rect x="828" y="126" width="12" height="12" rx="3" fill="#0f5060"><title>1 on 2026-12-03</title></rect>
+    <rect x="828" y="141" width="12" height="12" rx="3" fill="#172033"><title>0 on 2026-12-04</title></rect>
   </g>
   <rect x="828" y="66" width="12" height="12" rx="3" fill="#ff4fd8"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></rect>
-  <rect x="826.5" y="124.5" width="15" height="15" rx="4" fill="none" stroke="#ffd166" stroke-width="1.5"/>
+  <rect x="826.5" y="139.5" width="15" height="15" rx="4" fill="none" stroke="#ffd166" stroke-width="1.5"/>
   <rect x="48" y="184" width="10" height="10" rx="2" fill="#ff4fd8"/><text x="64" y="193" class="mono" font-size="10" fill="#aab4c5">best day 2,011 on Nov 29, 2026</text>
   <rect x="348" y="184" width="10" height="10" rx="2" fill="none" stroke="#ffd166" stroke-width="1.5"/><text x="364" y="193" class="mono" font-size="10" fill="#aab4c5">today · streak 396 days</text>
   <text x="737" y="193" class="mono" font-size="10" fill="#6b7689" text-anchor="end">less</text>

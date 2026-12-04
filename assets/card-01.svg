@@ -33,7 +33,7 @@
   <text x="24" y="60" font-size="18" font-weight="700" fill="#f4f7fb">pushkar portfolio</text>
   <text x="24" y="86" font-size="13" fill="#aab4c5">A project in progress.</text>
   <line x1="24" y1="132" x2="396" y2="132" stroke="#25304a"/>
-  <text x="24" y="152" class="mono" font-size="12" fill="#ffd166">★ 8</text>
+  <text x="24" y="152" class="mono" font-size="12" fill="#ffd166">★ 9</text>
   <text x="76" y="152" class="mono" font-size="12" fill="#8b95a7">⑂ 0</text>
   <circle cx="134" cy="148" r="5" fill="#3178c6"/>
   <text x="145" y="152" class="mono" font-size="12" fill="#d7dde8">TypeScript</text>
