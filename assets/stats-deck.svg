@@ -34,7 +34,7 @@
   <g transform="translate(20 56)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">PRS MERGED</text>
-    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">255</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">264</text>
     <text x="16" y="72" font-size="10.5" fill="#6b7689">all time</text>
   </g>
   <g transform="translate(228 56)">
@@ -52,7 +52,7 @@
   <g transform="translate(644 56)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">CONTRIBUTED TO</text>
-    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">52</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">65</text>
     <text x="16" y="72" font-size="10.5" fill="#6b7689">repositories</text>
   </g>
   <g transform="translate(20 152)">
@@ -70,13 +70,13 @@
   <g transform="translate(436 152)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">DAILY AVERAGE</text>
-    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">12.0</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">12.1</text>
     <text x="16" y="72" font-size="10.5" fill="#6b7689">contributions, last year</text>
   </g>
   <g transform="translate(644 152)">
     <rect width="196" height="84" rx="12" fill="#121a29" stroke="#25304a"/>
     <text x="16" y="24" class="mono" font-size="9.5" letter-spacing="1.8" fill="#8b95a7">LIFETIME</text>
-    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">4,578</text>
+    <text x="16" y="54" class="mono" font-size="25" font-weight="700" fill="url(#foilS)">4,633</text>
     <text x="16" y="72" font-size="10.5" fill="#6b7689">contributions since 2025</text>
   </g>
   <rect width="860" height="256" rx="22" fill="url(#shineS)"/>
