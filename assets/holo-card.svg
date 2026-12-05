@@ -54,10 +54,10 @@
       <text x="290" y="340" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">44%</text>
       <rect x="44" y="353" width="10" height="10" rx="2" fill="#3572A5"/>
       <text x="62" y="362" class="mono" font-size="12" fill="#d7dde8">Python</text>
-      <text x="290" y="362" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">21%</text>
-      <rect x="44" y="375" width="10" height="10" rx="2" fill="#878787"/>
-      <text x="62" y="384" class="mono" font-size="12" fill="#d7dde8">Hack</text>
-      <text x="290" y="384" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">10%</text>
+      <text x="290" y="362" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">20%</text>
+      <rect x="44" y="375" width="10" height="10" rx="2" fill="#f1e05a"/>
+      <text x="62" y="384" class="mono" font-size="12" fill="#d7dde8">JavaScript</text>
+      <text x="290" y="384" class="mono" font-size="11" fill="#8b95a7" text-anchor="end">11%</text>
     <rect x="26" y="24" width="288" height="392" rx="18" fill="url(#shineH)"/>
   </g>
 
@@ -78,13 +78,13 @@
     </g>
     <g transform="translate(380 312)">
       <rect width="206" height="78" rx="12" fill="#151c2b" stroke="#25304a"/>
-      <text x="18" y="42" class="mono" font-size="28" font-weight="700" fill="url(#foilH)">4,414</text>
+      <text x="18" y="42" class="mono" font-size="28" font-weight="700" fill="url(#foilH)">4,438</text>
       <text x="18" y="62" class="mono" font-size="10" letter-spacing="2" fill="#8b95a7">CONTRIBUTIONS</text>
     </g>
     <g transform="translate(602 312)">
       <rect width="206" height="78" rx="12" fill="#151c2b" stroke="#25304a"/>
-      <text x="18" y="42" class="mono" font-size="28" font-weight="700" fill="url(#foilH)">397</text>
+      <text x="18" y="42" class="mono" font-size="28" font-weight="700" fill="url(#foilH)">398</text>
       <text x="18" y="62" class="mono" font-size="10" letter-spacing="2" fill="#8b95a7">DAY STREAK</text>
     </g>
-  <text x="830" y="424" class="mono" font-size="9" fill="#4a5568" text-anchor="end">refreshed 2026-12-04</text>
+  <text x="830" y="424" class="mono" font-size="9" fill="#4a5568" text-anchor="end">refreshed 2026-12-05</text>
 </svg>
