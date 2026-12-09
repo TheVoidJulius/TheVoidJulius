@@ -30,7 +30,7 @@
   <rect width="860" height="211" rx="22" fill="url(#bgM)"/>
   <rect x="1" y="1" width="858" height="209" rx="21" fill="none" stroke="url(#foilM)" stroke-width="2"/>
   <text x="24" y="38" class="mono" font-size="12" letter-spacing="3" fill="url(#foilM)">HEATMAP</text>
-  <text x="836" y="38" class="mono" font-size="10" letter-spacing="1" fill="#6b7689" text-anchor="end">17,917 contributions in the last year</text>
+  <text x="836" y="38" class="mono" font-size="10" letter-spacing="1" fill="#6b7689" text-anchor="end">18,025 contributions in the last year</text>
   <text x="40" y="91" class="mono" font-size="9" fill="#6b7689" text-anchor="end">Mon</text>
   <text x="40" y="121" class="mono" font-size="9" fill="#6b7689" text-anchor="end">Wed</text>
   <text x="40" y="151" class="mono" font-size="9" fill="#6b7689" text-anchor="end">Fri</text>
@@ -518,7 +518,7 @@
     <rect x="828" y="66" width="12" height="12" rx="3" fill="#22c3d6"><title>14 on 2026-12-06</title></rect>
     <rect x="828" y="81" width="12" height="12" rx="3" fill="#3ef0ff"><title>130 on 2026-12-07</title></rect>
     <rect x="828" y="96" width="12" height="12" rx="3" fill="#22c3d6"><title>87 on 2026-12-08</title></rect>
-    <rect x="828" y="111" width="12" height="12" rx="3" fill="#0f5060"><title>1 on 2026-12-09</title></rect>
+    <rect x="828" y="111" width="12" height="12" rx="3" fill="#22c3d6"><title>109 on 2026-12-09</title></rect>
   </g>
   <rect x="813" y="66" width="12" height="12" rx="3" fill="#ff4fd8"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></rect>
   <rect x="826.5" y="109.5" width="15" height="15" rx="4" fill="none" stroke="#ffd166" stroke-width="1.5"/>
