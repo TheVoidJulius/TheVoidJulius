@@ -19,9 +19,9 @@
 ### ✦ The Collection ✦
 
 <table>
-  <tr><td><a href="https://github.com/TheVoidJulius/pushkar_portfolio"><img src="assets/card-01.svg" width="410" alt="pushkar_portfolio"/></a></td><td><a href="https://github.com/TheVoidJulius/Attendance-Shortage-Predictor---Minor-Project---I"><img src="assets/card-02.svg" width="410" alt="Attendance-Shortage-Predictor---Minor-Project---I"/></a></td></tr>
-  <tr><td><a href="https://github.com/TheVoidJulius/Nivaran---Right-Time-Right-Help-"><img src="assets/card-03.svg" width="410" alt="Nivaran---Right-Time-Right-Help-"/></a></td><td><a href="https://github.com/TheVoidJulius/opencvdoom"><img src="assets/card-04.svg" width="410" alt="opencvdoom"/></a></td></tr>
-  <tr><td><a href="https://github.com/TheVoidJulius/digital-brain"><img src="assets/card-05.svg" width="410" alt="digital-brain"/></a></td><td><a href="https://github.com/TheVoidJulius/FOKUS.AI"><img src="assets/card-06.svg" width="410" alt="FOKUS.AI"/></a></td></tr>
+  <tr><td><a href="https://github.com/TheVoidJulius/pushkar_portfolio"><img src="assets/card-01.svg" width="410" alt="pushkar_portfolio"/></a></td><td><a href="https://github.com/TheVoidJulius/crust"><img src="assets/card-02.svg" width="410" alt="crust"/></a></td></tr>
+  <tr><td><a href="https://github.com/TheVoidJulius/halo-os"><img src="assets/card-03.svg" width="410" alt="halo-os"/></a></td><td><a href="https://github.com/TheVoidJulius/mikuro"><img src="assets/card-04.svg" width="410" alt="mikuro"/></a></td></tr>
+  <tr><td><a href="https://github.com/TheVoidJulius/rune"><img src="assets/card-05.svg" width="410" alt="rune"/></a></td><td><a href="https://github.com/TheVoidJulius/yoinkit"><img src="assets/card-06.svg" width="410" alt="yoinkit"/></a></td></tr>
 </table>
 
 <sub><a href="https://github.com/TheVoidJulius">GitHub</a> · <a href="https://x.com/Pushkar3lg">X / Twitter</a> · cards re-foiled every 2 hours from live GitHub data</sub>
