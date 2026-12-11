@@ -403,27 +403,11 @@ def _badge(label, logo, height=None):
             f'&logoColor=white" alt="{escape(label)}"{h}/>')
 
 
-def write_cosmic(u, assets, days, stars, achievements):
+def write_cosmic(u, assets):
     name = u["name"] or u["login"]
-    first = name.split()[0]
-    cc = u["contributionsCollection"]
     (assets / "cosmic-banner.svg").write_text(cosmic.banner_svg(name, u["login"]), encoding="utf-8")
     (assets / "cosmic-planet.svg").write_text(cosmic.planet_svg(), encoding="utf-8")
     (assets / "cosmic-divider.svg").write_text(cosmic.divider_svg(), encoding="utf-8")
-    if achievements is not None:
-        (assets / "cosmic-trophies.svg").write_text(
-            cosmic.trophy_board_svg(achievements, u["mergedPRs"]["totalCount"]), encoding="utf-8")
-    (assets / "cosmic-stats.svg").write_text(cosmic.stats_card_svg(first, {
-        "stars": stars, "commits": cc["totalCommitContributions"], "year": "last year",
-        "prs": u["pullRequests"]["totalCount"], "merged": u["mergedPRs"]["totalCount"],
-        "issues": u["issues"]["totalCount"], "reviews": cc["totalPullRequestReviewContributions"],
-        "followers": u["followers"]["totalCount"],
-        "contributed_to": u["repositoriesContributedTo"]["totalCount"],
-    }), encoding="utf-8")
-    lifetime = sum(d["contributionCount"] for d in days)
-    (assets / "cosmic-streak.svg").write_text(
-        cosmic.streak_card_svg(lifetime, u["createdAt"][:10], days), encoding="utf-8")
-    (assets / "cosmic-graph.svg").write_text(cosmic.graph_svg(first, days), encoding="utf-8")
 
 
 def readme(u, achievements):
@@ -465,7 +449,6 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 🚀 Building [**halo-os**](https://github.com/{login}/halo-os), [**yoinkit**](https://github.com/{login}/yoinkit) and [**crust**](https://github.com/{login}/crust)
 <br/>🔀 **{merged:,}** pull requests merged, inside and outside my own repos{badge_line}
 <br/>🧩 Solving problems on [LeetCode](https://leetcode.com/u/pushkar02panwar/)
-<br/>⚡ Fun fact: this README redraws itself every 2 hours from live GitHub data
 
 </td>
 <td width="32%" align="center" valign="middle">
@@ -482,18 +465,18 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 ### 🏆 GitHub Trophies
 
-<img src="assets/cosmic-trophies.svg" width="100%" alt="GitHub trophies: achievements and merged pull requests"/>
+<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username={login}&theme=gotham&no-frame=false&no-bg=true&margin-w=4&column=7" alt="GitHub trophies"/></a>
 
 ### 📊 Statistics
 
-<table>
-<tr>
-<td><img src="assets/cosmic-stats.svg" alt="{escape(first)}'s GitHub stats"/></td>
-<td><img src="assets/cosmic-streak.svg" alt="Contribution streaks"/></td>
-</tr>
-</table>
+<img src="https://github-readme-stats.shion.dev/api?username={login}&theme=gotham&hide_border=true&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="{escape(first)}'s GitHub stats"/>
+<img src="https://github-readme-stats.shion.dev/api/top-langs/?username={login}&theme=gotham&hide_border=true&layout=compact" height="180" alt="Top languages"/>
 
-<img src="assets/cosmic-graph.svg" width="100%" alt="{escape(first)}'s contribution graph, last 31 days"/>
+<img src="https://streak-stats.demolab.com/?user={login}&theme=gotham&hide_border=true" alt="GitHub streak"/>
+
+<img src="https://activity-graph.vercel.app/graph?username={login}&theme=github-compact&hide_border=true&area=true" width="100%" alt="{escape(first)}'s contribution graph"/>
+
+<img src="https://komarev.com/ghpvc/?username={login}&style=for-the-badge&color=000000" alt="Profile views"/>
 
 <details>
 <summary><b>🌌 More from the void</b></summary>
@@ -505,7 +488,7 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 <img src="assets/cosmic-divider.svg" width="100%" alt=""/>
 
-<sub>cards redrawn every 2 hours from live GitHub data · <a href="https://github.com/{login}">@{login}</a></sub>
+<sub><a href="https://github.com/{login}">@{login}</a></sub>
 
 </div>
 """
@@ -570,7 +553,7 @@ def main():
         (assets / "badges.svg").write_text(badges_svg(achievements), encoding="utf-8")
     except Exception as e:  # keep the last good shelf if GitHub's page changes
         print(f"badges skipped: {e}")
-    write_cosmic(u, assets, days, stars, achievements)
+    write_cosmic(u, assets)
     (assets / "trophies.svg").write_text(trophy_svg(trophy_values), encoding="utf-8")
     cards = list(enumerate(featured, 1))
     for n, r in cards:

@@ -30,9 +30,8 @@ a one-click video downloader, a friendlier Codeforces editor and a 3D stadium se
 My bio says it all: **rust is future** 🦀, while TypeScript and Python carry today's work.
 
 🚀 Building [**halo-os**](https://github.com/TheVoidJulius/halo-os), [**yoinkit**](https://github.com/TheVoidJulius/yoinkit) and [**crust**](https://github.com/TheVoidJulius/crust)
-<br/>🔀 **185** pull requests merged, inside and outside my own repos<br/>🏅 <b>Pull Shark</b> x4, <b>Galaxy Brain</b> x3, <b>Pair Extraordinaire</b> x3, <b>YOLO</b>
+<br/>🔀 **311** pull requests merged, inside and outside my own repos<br/>🏅 <b>Pull Shark</b> x4, <b>Galaxy Brain</b> x3, <b>Pair Extraordinaire</b> x3, <b>YOLO</b>
 <br/>🧩 Solving problems on [LeetCode](https://leetcode.com/u/pushkar02panwar/)
-<br/>⚡ Fun fact: this README redraws itself every 2 hours from live GitHub data
 
 </td>
 <td width="32%" align="center" valign="middle">
@@ -67,18 +66,18 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 ### 🏆 GitHub Trophies
 
-<img src="assets/cosmic-trophies.svg" width="100%" alt="GitHub trophies: achievements and merged pull requests"/>
+<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username=TheVoidJulius&theme=gotham&no-frame=false&no-bg=true&margin-w=4&column=7" alt="GitHub trophies"/></a>
 
 ### 📊 Statistics
 
-<table>
-<tr>
-<td><img src="assets/cosmic-stats.svg" alt="Pushkar's GitHub stats"/></td>
-<td><img src="assets/cosmic-streak.svg" alt="Contribution streaks"/></td>
-</tr>
-</table>
+<img src="https://github-readme-stats.shion.dev/api?username=TheVoidJulius&theme=gotham&hide_border=true&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="Pushkar's GitHub stats"/>
+<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=TheVoidJulius&theme=gotham&hide_border=true&layout=compact" height="180" alt="Top languages"/>
 
-<img src="assets/cosmic-graph.svg" width="100%" alt="Pushkar's contribution graph, last 31 days"/>
+<img src="https://streak-stats.demolab.com/?user=TheVoidJulius&theme=gotham&hide_border=true" alt="GitHub streak"/>
+
+<img src="https://activity-graph.vercel.app/graph?username=TheVoidJulius&theme=github-compact&hide_border=true&area=true" width="100%" alt="Pushkar's contribution graph"/>
+
+<img src="https://komarev.com/ghpvc/?username=TheVoidJulius&style=for-the-badge&color=000000" alt="Profile views"/>
 
 <details>
 <summary><b>🌌 More from the void</b></summary>
@@ -90,6 +89,6 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 <img src="assets/cosmic-divider.svg" width="100%" alt=""/>
 
-<sub>cards redrawn every 2 hours from live GitHub data · <a href="https://github.com/TheVoidJulius">@TheVoidJulius</a></sub>
+<sub><a href="https://github.com/TheVoidJulius">@TheVoidJulius</a></sub>
 
 </div>
