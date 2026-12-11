@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Ringed planet">
+  <title>Ringed planet</title>
+  <style>
+    text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace; }
+    
+  </style>
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0"><stop offset="0.000" stop-color="#ff3d6e" stop-opacity="1.0"/><stop offset="0.167" stop-color="#ff8a00" stop-opacity="1.0"/><stop offset="0.333" stop-color="#ffd60a" stop-opacity="1.0"/><stop offset="0.500" stop-color="#3ddc97" stop-opacity="1.0"/><stop offset="0.667" stop-color="#00b4ff" stop-opacity="1.0"/><stop offset="0.833" stop-color="#7b5cff" stop-opacity="1.0"/><stop offset="1.000" stop-color="#ff3d6e" stop-opacity="1.0"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="10s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".38" cy=".32" r=".75">
+      <stop offset="0" stop-color="#fff3e6"/><stop offset=".35" stop-color="#f7a8c4"/>
+      <stop offset=".7" stop-color="#8c7bff"/><stop offset="1" stop-color="#2b2563"/>
+    </radialGradient>
+    <radialGradient id="halo"><stop offset=".55" stop-color="#ff8ac0" stop-opacity=".35"/><stop offset="1" stop-color="#ff8ac0" stop-opacity="0"/></radialGradient>
+    <clipPath id="back"><rect x="0" y="0" width="240" height="120"/></clipPath>
+    <clipPath id="front"><rect x="0" y="120" width="240" height="120"/></clipPath>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <circle cx="108.6" cy="134.3" r="1.8" fill="#fff" opacity="0.90"><animate attributeName="opacity" values="0.90;.1;0.90" dur="3.7s" begin="1.5s" repeatCount="indefinite"/></circle><circle cx="141.0" cy="44.3" r="1.3" fill="#fff" opacity="0.64"><animate attributeName="opacity" values="0.64;.1;0.64" dur="4.0s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="107.2" cy="34.0" r="1.3" fill="#fff" opacity="0.84"><animate attributeName="opacity" values="0.84;.1;0.84" dur="4.2s" begin="0.1s" repeatCount="indefinite"/></circle><circle cx="235.7" cy="231.5" r="1.3" fill="#fff" opacity="0.74"><animate attributeName="opacity" values="0.74;.1;0.74" dur="4.1s" begin="2.5s" repeatCount="indefinite"/></circle><circle cx="15.2" cy="8.6" r="0.6" fill="#fff" opacity="0.71"><animate attributeName="opacity" values="0.71;.1;0.71" dur="4.4s" begin="1.0s" repeatCount="indefinite"/></circle><circle cx="141.8" cy="46.9" r="0.6" fill="#fff" opacity="0.73"><animate attributeName="opacity" values="0.73;.1;0.73" dur="3.7s" begin="2.0s" repeatCount="indefinite"/></circle><circle cx="109.8" cy="66.8" r="1.3" fill="#fff" opacity="0.95"></circle><circle cx="201.7" cy="169.9" r="0.8" fill="#fff" opacity="0.80"></circle><circle cx="123.1" cy="7.1" r="1.3" fill="#fff" opacity="0.81"></circle><circle cx="96.1" cy="203.2" r="1" fill="#fff" opacity="0.39"></circle><circle cx="4.1" cy="164.4" r="0.6" fill="#fff" opacity="0.48"></circle><circle cx="218.5" cy="112.8" r="1" fill="#fff" opacity="0.60"></circle><circle cx="135.9" cy="47.6" r="0.8" fill="#fff" opacity="0.55"></circle><circle cx="74.7" cy="3.6" r="1" fill="#fff" opacity="0.80"></circle><circle cx="28.3" cy="59.1" r="0.5" fill="#fff" opacity="0.36"></circle><circle cx="111.6" cy="116.8" r="1.3" fill="#fff" opacity="0.46"></circle><circle cx="122.1" cy="236.5" r="0.6" fill="#fff" opacity="0.60"></circle><circle cx="92.1" cy="94.8" r="1.8" fill="#fff" opacity="0.94"></circle><circle cx="0.1" cy="207.4" r="1.3" fill="#fff" opacity="0.53"></circle><circle cx="212.4" cy="50.6" r="1" fill="#fff" opacity="0.95"></circle><circle cx="144.5" cy="138.5" r="0.5" fill="#fff" opacity="0.94"></circle><circle cx="51.2" cy="62.0" r="1.3" fill="#fff" opacity="0.55"></circle><circle cx="71.1" cy="17.6" r="0.5" fill="#fff" opacity="0.48"></circle><circle cx="152.8" cy="3.7" r="0.8" fill="#fff" opacity="0.57"></circle><circle cx="108.8" cy="230.2" r="1" fill="#fff" opacity="0.85"></circle><circle cx="32.6" cy="92.7" r="0.6" fill="#fff" opacity="0.54"></circle><circle cx="54.8" cy="146.5" r="0.6" fill="#fff" opacity="0.45"></circle><circle cx="151.0" cy="132.9" r="1" fill="#fff" opacity="0.88"></circle>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="6s" repeatCount="indefinite"/>
+    <g transform="rotate(-28 120 120)">
+      <g clip-path="url(#back)"><ellipse cx="120" cy="120" rx="112" ry="30" fill="none" stroke="url(#ring)" stroke-width="9" opacity=".75"/><ellipse cx="120" cy="120" rx="112" ry="30" fill="none" stroke="url(#ring)" stroke-width="16" opacity=".35" filter="url(#glow)"/></g>
+      <circle cx="120" cy="120" r="78" fill="url(#halo)"/>
+      <circle cx="120" cy="120" r="56" fill="url(#ball)"/>
+      <path d="M70 108c30-10 70-10 100 0M66 128c36 10 72 10 108 0" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none"/>
+      <g clip-path="url(#front)"><ellipse cx="120" cy="120" rx="112" ry="30" fill="none" stroke="url(#ring)" stroke-width="16" opacity=".35" filter="url(#glow)"/><ellipse cx="120" cy="120" rx="112" ry="30" fill="none" stroke="url(#ring)" stroke-width="9"/></g>
+    </g>
+  </g>
+</svg>

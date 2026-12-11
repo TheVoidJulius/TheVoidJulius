@@ -5,7 +5,7 @@ on:
     - cron: "7 */2 * * *"   # every 2 hours
   workflow_dispatch:
   push:
-    paths: ["generate.py", "pixel_room.py", "extras.py", "theme.py", "city.py"]
+    paths: ["generate.py", "pixel_room.py", "extras.py", "theme.py", "city.py", "cosmic.py"]
 
 permissions:
   contents: write

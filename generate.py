@@ -20,6 +20,7 @@ from pathlib import Path
 from extras import (all_languages, badges_svg, day_stats, fetch_achievements, heatmap_svg,
                     languages_svg, stats_deck_svg)
 from city import city_svg
+import cosmic
 from pixel_room import pixel_room_svg
 from theme import FONT, MONO, foil_defs
 
@@ -378,41 +379,133 @@ def trophy_svg(values):
 """
 
 
-def readme(u, cards):
+TECH = [  # (label, shields logo slug)
+    ("Rust", "rust"), ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("Python", "python"),
+    ("C++", "cplusplus"), ("HTML5", "html5"), ("CSS3", "css"), ("React", "react"), ("Next.js", "nextdotjs"),
+    ("Node.js", "nodedotjs"), ("Tailwind CSS", "tailwindcss"), ("Three.js", "threedotjs"), ("Blender", "blender"),
+    ("Supabase", "supabase"), ("MongoDB", "mongodb"), ("Vercel", "vercel"), ("Debian", "debian"),
+    ("Git", "git"), ("GitHub Actions", "githubactions"),
+]
+LINKS = [  # (label, logo, url)
+    ("Portfolio", "vercel", "https://pushkarpanwar.vercel.app/"),
+    ("LinkedIn", "linkedin", "https://www.linkedin.com/in/pushkar-panwar-1b7690381"),
+    ("X", "x", "https://x.com/Pushkar3lg"),
+    ("LeetCode", "leetcode", "https://leetcode.com/u/pushkar02panwar/"),
+    ("Instagram", "instagram", "https://www.instagram.com/fwpushkar"),
+]
+
+
+def _badge(label, logo, height=None):
+    from urllib.parse import quote
+    text = quote(label.upper().replace("-", "--").replace("_", "__"))
+    h = f' height="{height}"' if height else ""
+    return (f'<img src="https://img.shields.io/badge/{text}-000000?style=for-the-badge&logo={logo}'
+            f'&logoColor=white" alt="{escape(label)}"{h}/>')
+
+
+def write_cosmic(u, assets, days, stars, achievements):
+    name = u["name"] or u["login"]
+    first = name.split()[0]
+    cc = u["contributionsCollection"]
+    (assets / "cosmic-banner.svg").write_text(cosmic.banner_svg(name, u["login"]), encoding="utf-8")
+    (assets / "cosmic-planet.svg").write_text(cosmic.planet_svg(), encoding="utf-8")
+    (assets / "cosmic-divider.svg").write_text(cosmic.divider_svg(), encoding="utf-8")
+    if achievements is not None:
+        (assets / "cosmic-trophies.svg").write_text(
+            cosmic.trophy_board_svg(achievements, u["mergedPRs"]["totalCount"]), encoding="utf-8")
+    (assets / "cosmic-stats.svg").write_text(cosmic.stats_card_svg(first, {
+        "stars": stars, "commits": cc["totalCommitContributions"], "year": "last year",
+        "prs": u["pullRequests"]["totalCount"], "merged": u["mergedPRs"]["totalCount"],
+        "issues": u["issues"]["totalCount"], "reviews": cc["totalPullRequestReviewContributions"],
+        "followers": u["followers"]["totalCount"],
+        "contributed_to": u["repositoriesContributedTo"]["totalCount"],
+    }), encoding="utf-8")
+    lifetime = sum(d["contributionCount"] for d in days)
+    (assets / "cosmic-streak.svg").write_text(
+        cosmic.streak_card_svg(lifetime, u["createdAt"][:10], days), encoding="utf-8")
+    (assets / "cosmic-graph.svg").write_text(cosmic.graph_svg(first, days), encoding="utf-8")
+
+
+def readme(u, achievements):
     login = u["login"]
-    rows = ""
-    for i in range(0, len(cards), 2):
-        cells = "".join(
-            f'<td><a href="{r["url"]}"><img src="assets/card-{n:02d}.svg" width="410" alt="{escape(r["name"])}"/></a></td>'
-            for n, r in cards[i:i + 2])
-        rows += f"  <tr>{cells}</tr>\n"
-    socials = f'<a href="https://github.com/{login}">GitHub</a>'
-    if u.get("twitterUsername"):
-        socials += f' · <a href="https://x.com/{u["twitterUsername"]}">X / Twitter</a>'
+    first = (u["name"] or login).split()[0]
+    merged = u["mergedPRs"]["totalCount"]
+    links = "\n".join(f'  <a href="{url}">{_badge(label, logo)}</a>' for label, logo, url in LINKS)
+    tech = "\n".join(f"  {_badge(label, logo, 22)}" for label, logo in TECH)
+    badge_names = ", ".join(f"<b>{escape(a['name'])}</b>{' ' + a['tier'] if a.get('tier') else ''}"
+                            for a in (achievements or [])[:4])
+    badge_line = f"<br/>🏅 {badge_names}" if badge_names else ""
     return f"""<div align="center">
 
-<img src="assets/holo-card.svg" width="860" alt="{escape(u['name'] or login)} · holo card"/>
+<img src="assets/cosmic-banner.svg" width="100%" alt="{escape(u['name'] or login)}: cosmic banner"/>
 
-<img src="assets/stats-deck.svg" width="860" alt="Stats deck"/>
+<br/>
 
-<img src="assets/trophies.svg" width="860" alt="Trophy case"/>
+{links}
+
+<br/><br/>
 
 <table>
-  <tr><td><img src="assets/badges.svg" width="410" alt="GitHub achievements"/></td><td><img src="assets/languages.svg" width="410" alt="Languages"/></td></tr>
+<tr>
+<td colspan="2" align="center">
+
+### Hey there! I'm {escape(first)} 👋
+
+</td>
+</tr>
+<tr>
+<td width="68%" valign="middle">
+
+**CS Undergrad &amp; Open-Source Contributor** · New Delhi, India 🇮🇳
+
+I build things end to end and ship them in the open: an OS you can boot from a USB stick,
+a one-click video downloader, a friendlier Codeforces editor and a 3D stadium seat picker.
+My bio says it all: **rust is future** 🦀, while TypeScript and Python carry today's work.
+
+🚀 Building [**halo-os**](https://github.com/{login}/halo-os), [**yoinkit**](https://github.com/{login}/yoinkit) and [**crust**](https://github.com/{login}/crust)
+<br/>🔀 **{merged:,}** pull requests merged, inside and outside my own repos{badge_line}
+<br/>🧩 Solving problems on [LeetCode](https://leetcode.com/u/pushkar02panwar/)
+<br/>⚡ Fun fact: this README redraws itself every 2 hours from live GitHub data
+
+</td>
+<td width="32%" align="center" valign="middle">
+<img src="assets/cosmic-planet.svg" width="200" alt="Ringed planet"/>
+</td>
+</tr>
 </table>
 
-<img src="assets/heatmap.svg" width="860" alt="Contribution heatmap"/>
+<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
 
-<img src="assets/pixel-room.svg" width="860" alt="Pixel art: coding with a cat, coffee and a cyber city outside; reacts to the time and today's activity"/>
+### 🛰️ Technologies
 
-<img src="assets/commit-city.svg" width="860" alt="Commit City: one tower per day of contributions this year"/>
+{tech}
 
-### ✦ The Collection ✦
+### 🏆 GitHub Trophies
+
+<img src="assets/cosmic-trophies.svg" width="100%" alt="GitHub trophies: achievements and merged pull requests"/>
+
+### 📊 Statistics
 
 <table>
-{rows}</table>
+<tr>
+<td><img src="assets/cosmic-stats.svg" alt="{escape(first)}'s GitHub stats"/></td>
+<td><img src="assets/cosmic-streak.svg" alt="Contribution streaks"/></td>
+</tr>
+</table>
 
-<sub>{socials} · cards re-foiled every 2 hours from live GitHub data</sub>
+<img src="assets/cosmic-graph.svg" width="100%" alt="{escape(first)}'s contribution graph, last 31 days"/>
+
+<details>
+<summary><b>🌌 More from the void</b></summary>
+<br/>
+<img src="assets/pixel-room.svg" width="100%" alt="Pixel art: coding with a cat, coffee and a cyber city outside; reacts to the time and today's activity"/>
+<img src="assets/commit-city.svg" width="100%" alt="Commit City: one tower per day of contributions this year"/>
+<img src="assets/heatmap.svg" width="100%" alt="Contribution heatmap"/>
+</details>
+
+<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
+
+<sub>cards redrawn every 2 hours from live GitHub data · <a href="https://github.com/{login}">@{login}</a></sub>
 
 </div>
 """
@@ -471,15 +564,18 @@ def main():
     (assets / "heatmap.svg").write_text(heatmap_svg(cal["weeks"], stats["total"], current), encoding="utf-8")
     langs, n_langs = all_languages(repos)
     (assets / "languages.svg").write_text(languages_svg(langs, n_langs), encoding="utf-8")
+    achievements = None
     try:
-        (assets / "badges.svg").write_text(badges_svg(fetch_achievements(u["login"])), encoding="utf-8")
+        achievements = fetch_achievements(u["login"])
+        (assets / "badges.svg").write_text(badges_svg(achievements), encoding="utf-8")
     except Exception as e:  # keep the last good shelf if GitHub's page changes
         print(f"badges skipped: {e}")
+    write_cosmic(u, assets, days, stars, achievements)
     (assets / "trophies.svg").write_text(trophy_svg(trophy_values), encoding="utf-8")
     cards = list(enumerate(featured, 1))
     for n, r in cards:
         (assets / f"card-{n:02d}.svg").write_text(repo_svg(n, r), encoding="utf-8")
-    (OUT / "README.md").write_text(readme(u, cards), encoding="utf-8")
+    (OUT / "README.md").write_text(readme(u, achievements), encoding="utf-8")
     print(f"{u['login']}: {stars} stars, {stats['total']} contributions, "
           f"streak {current} (best {longest}), {len(cards)} repo cards")
 
