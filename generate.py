@@ -21,6 +21,8 @@ from extras import (all_languages, badges_svg, day_stats, fetch_achievements, he
                     languages_svg, stats_deck_svg)
 from city import city_svg
 import cosmic
+
+T = {k: v.lstrip('#') for k, v in cosmic.THEME.items()}
 from pixel_room import pixel_room_svg
 from theme import FONT, MONO, foil_defs
 
@@ -379,6 +381,13 @@ def trophy_svg(values):
 """
 
 
+CARD = (f"bg_color={T['ink']}&title_color={T['paper']}&text_color={T['ash']}&icon_color={T['red']}"
+        f"&ring_color={T['ember']}&hide_border=true")
+STREAK = (f"background={T['ink']}&ring={T['ember']}&fire={T['red']}&currStreakNum={T['paper']}"
+          f"&sideNums={T['paper']}&currStreakLabel={T['ember']}&sideLabels={T['ash']}&dates={T['skin']}"
+          f"&stroke={T['charcoal']}&hide_border=true")
+GRAPH = (f"bg_color={T['ink']}&color={T['ash']}&title_color={T['paper']}&line={T['red']}&point={T['paper']}"
+         f"&area=true&area_color={T['ember']}&hide_border=true")
 TECH = [  # (label, shields logo slug)
     ("Rust", "rust"), ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("Python", "python"),
     ("C++", "cplusplus"), ("HTML5", "html5"), ("CSS3", "css"), ("React", "react"), ("Next.js", "nextdotjs"),
@@ -399,15 +408,18 @@ def _badge(label, logo, height=None):
     from urllib.parse import quote
     text = quote(label.upper().replace("-", "--").replace("_", "__"))
     h = f' height="{height}"' if height else ""
-    return (f'<img src="https://img.shields.io/badge/{text}-000000?style=for-the-badge&logo={logo}'
-            f'&logoColor=white" alt="{escape(label)}"{h}/>')
+    return (f'<img src="https://img.shields.io/badge/{text}-{T["ink"]}?style=for-the-badge&logo={logo}'
+            f'&logoColor={T["paper"]}&labelColor={T["ink"]}" alt="{escape(label)}"{h}/>')
 
 
-def write_cosmic(u, assets):
+def write_cosmic(u, assets, achievements):
     name = u["name"] or u["login"]
     (assets / "cosmic-banner.svg").write_text(cosmic.banner_svg(name, u["login"]), encoding="utf-8")
     (assets / "cosmic-planet.svg").write_text(cosmic.planet_svg(), encoding="utf-8")
     (assets / "cosmic-divider.svg").write_text(cosmic.divider_svg(), encoding="utf-8")
+    if achievements is not None:  # keep the last good poster if GitHub's page changes
+        (assets / "cosmic-trophies.svg").write_text(
+            cosmic.trophy_board_svg(achievements, u["mergedPRs"]["totalCount"]), encoding="utf-8")
 
 
 def readme(u, achievements):
@@ -421,7 +433,7 @@ def readme(u, achievements):
     badge_line = f"<br/>🏅 {badge_names}" if badge_names else ""
     return f"""<div align="center">
 
-<img src="assets/cosmic-banner.svg" width="100%" alt="{escape(u['name'] or login)}: cosmic banner"/>
+<img src="assets/cosmic-banner.svg" width="100%" alt="{escape(u['name'] or login)}: banner"/>
 
 <br/>
 
@@ -452,7 +464,7 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 </td>
 <td width="32%" align="center" valign="middle">
-<img src="assets/cosmic-planet.svg" width="200" alt="Ringed planet"/>
+<img src="assets/cosmic-planet.svg" width="220" alt="Saturn"/>
 </td>
 </tr>
 </table>
@@ -465,18 +477,20 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 ### 🏆 GitHub Trophies
 
-<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username={login}&theme=gotham&no-frame=false&no-bg=true&margin-w=4&column=7" alt="GitHub trophies"/></a>
+<img src="assets/cosmic-trophies.svg" width="100%" alt="Trophy poster: GitHub achievements and merged pull requests"/>
+
+<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username={login}&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7" alt="GitHub trophies"/></a>
 
 ### 📊 Statistics
 
-<img src="https://github-readme-stats.shion.dev/api?username={login}&theme=gotham&hide_border=true&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="{escape(first)}'s GitHub stats"/>
-<img src="https://github-readme-stats.shion.dev/api/top-langs/?username={login}&theme=gotham&hide_border=true&layout=compact" height="180" alt="Top languages"/>
+<img src="https://github-readme-stats.shion.dev/api?username={login}&{CARD}&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="{escape(first)}'s GitHub stats"/>
+<img src="https://github-readme-stats.shion.dev/api/top-langs/?username={login}&{CARD}&layout=compact" height="180" alt="Top languages"/>
 
-<img src="https://streak-stats.demolab.com/?user={login}&theme=gotham&hide_border=true" alt="GitHub streak"/>
+<img src="https://streak-stats.demolab.com/?user={login}&{STREAK}" alt="GitHub streak"/>
 
-<img src="https://activity-graph.vercel.app/graph?username={login}&theme=github-compact&hide_border=true&area=true" width="100%" alt="{escape(first)}'s contribution graph"/>
+<img src="https://activity-graph.vercel.app/graph?username={login}&{GRAPH}" width="100%" alt="{escape(first)}'s contribution graph"/>
 
-<img src="https://komarev.com/ghpvc/?username={login}&style=for-the-badge&color=000000" alt="Profile views"/>
+<img src="https://komarev.com/ghpvc/?username={login}&style=for-the-badge&color={T['red']}&label=PROFILE+VIEWS" alt="Profile views"/>
 
 <details>
 <summary><b>🌌 More from the void</b></summary>
@@ -553,7 +567,7 @@ def main():
         (assets / "badges.svg").write_text(badges_svg(achievements), encoding="utf-8")
     except Exception as e:  # keep the last good shelf if GitHub's page changes
         print(f"badges skipped: {e}")
-    write_cosmic(u, assets)
+    write_cosmic(u, assets, achievements)
     (assets / "trophies.svg").write_text(trophy_svg(trophy_values), encoding="utf-8")
     cards = list(enumerate(featured, 1))
     for n, r in cards:

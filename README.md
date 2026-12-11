@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/cosmic-banner.svg" width="100%" alt="Pushkar Panwar: cosmic banner"/>
+<img src="assets/cosmic-banner.svg" width="100%" alt="Pushkar Panwar: banner"/>
 
 <br/>
 
-  <a href="https://pushkarpanwar.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
-  <a href="https://www.linkedin.com/in/pushkar-panwar-1b7690381"><img src="https://img.shields.io/badge/LINKEDIN-000000?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://x.com/Pushkar3lg"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"/></a>
-  <a href="https://leetcode.com/u/pushkar02panwar/"><img src="https://img.shields.io/badge/LEETCODE-000000?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
-  <a href="https://www.instagram.com/fwpushkar"><img src="https://img.shields.io/badge/INSTAGRAM-000000?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+  <a href="https://pushkarpanwar.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-191919?style=for-the-badge&logo=vercel&logoColor=e4e0da&labelColor=191919" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/pushkar-panwar-1b7690381"><img src="https://img.shields.io/badge/LINKEDIN-191919?style=for-the-badge&logo=linkedin&logoColor=e4e0da&labelColor=191919" alt="LinkedIn"/></a>
+  <a href="https://x.com/Pushkar3lg"><img src="https://img.shields.io/badge/X-191919?style=for-the-badge&logo=x&logoColor=e4e0da&labelColor=191919" alt="X"/></a>
+  <a href="https://leetcode.com/u/pushkar02panwar/"><img src="https://img.shields.io/badge/LEETCODE-191919?style=for-the-badge&logo=leetcode&logoColor=e4e0da&labelColor=191919" alt="LeetCode"/></a>
+  <a href="https://www.instagram.com/fwpushkar"><img src="https://img.shields.io/badge/INSTAGRAM-191919?style=for-the-badge&logo=instagram&logoColor=e4e0da&labelColor=191919" alt="Instagram"/></a>
 
 <br/><br/>
 
@@ -30,12 +30,12 @@ a one-click video downloader, a friendlier Codeforces editor and a 3D stadium se
 My bio says it all: **rust is future** 🦀, while TypeScript and Python carry today's work.
 
 🚀 Building [**halo-os**](https://github.com/TheVoidJulius/halo-os), [**yoinkit**](https://github.com/TheVoidJulius/yoinkit) and [**crust**](https://github.com/TheVoidJulius/crust)
-<br/>🔀 **186** pull requests merged, inside and outside my own repos<br/>🏅 <b>Pull Shark</b> x4, <b>Galaxy Brain</b> x3, <b>Pair Extraordinaire</b> x3, <b>YOLO</b>
+<br/>🔀 **311** pull requests merged, inside and outside my own repos<br/>🏅 <b>Pull Shark</b> x4, <b>Galaxy Brain</b> x3, <b>Pair Extraordinaire</b> x3, <b>YOLO</b>
 <br/>🧩 Solving problems on [LeetCode](https://leetcode.com/u/pushkar02panwar/)
 
 </td>
 <td width="32%" align="center" valign="middle">
-<img src="assets/cosmic-planet.svg" width="200" alt="Ringed planet"/>
+<img src="assets/cosmic-planet.svg" width="220" alt="Saturn"/>
 </td>
 </tr>
 </table>
@@ -44,40 +44,42 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 ### 🛰️ Technologies
 
-  <img src="https://img.shields.io/badge/RUST-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust" height="22"/>
-  <img src="https://img.shields.io/badge/TYPESCRIPT-000000?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" height="22"/>
-  <img src="https://img.shields.io/badge/JAVASCRIPT-000000?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript" height="22"/>
-  <img src="https://img.shields.io/badge/PYTHON-000000?style=for-the-badge&logo=python&logoColor=white" alt="Python" height="22"/>
-  <img src="https://img.shields.io/badge/C%2B%2B-000000?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" height="22"/>
-  <img src="https://img.shields.io/badge/HTML5-000000?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" height="22"/>
-  <img src="https://img.shields.io/badge/CSS3-000000?style=for-the-badge&logo=css&logoColor=white" alt="CSS3" height="22"/>
-  <img src="https://img.shields.io/badge/REACT-000000?style=for-the-badge&logo=react&logoColor=white" alt="React" height="22"/>
-  <img src="https://img.shields.io/badge/NEXT.JS-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" height="22"/>
-  <img src="https://img.shields.io/badge/NODE.JS-000000?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" height="22"/>
-  <img src="https://img.shields.io/badge/TAILWIND%20CSS-000000?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" height="22"/>
-  <img src="https://img.shields.io/badge/THREE.JS-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" height="22"/>
-  <img src="https://img.shields.io/badge/BLENDER-000000?style=for-the-badge&logo=blender&logoColor=white" alt="Blender" height="22"/>
-  <img src="https://img.shields.io/badge/SUPABASE-000000?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" height="22"/>
-  <img src="https://img.shields.io/badge/MONGODB-000000?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" height="22"/>
-  <img src="https://img.shields.io/badge/VERCEL-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" height="22"/>
-  <img src="https://img.shields.io/badge/DEBIAN-000000?style=for-the-badge&logo=debian&logoColor=white" alt="Debian" height="22"/>
-  <img src="https://img.shields.io/badge/GIT-000000?style=for-the-badge&logo=git&logoColor=white" alt="Git" height="22"/>
-  <img src="https://img.shields.io/badge/GITHUB%20ACTIONS-000000?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" height="22"/>
+  <img src="https://img.shields.io/badge/RUST-191919?style=for-the-badge&logo=rust&logoColor=e4e0da&labelColor=191919" alt="Rust" height="22"/>
+  <img src="https://img.shields.io/badge/TYPESCRIPT-191919?style=for-the-badge&logo=typescript&logoColor=e4e0da&labelColor=191919" alt="TypeScript" height="22"/>
+  <img src="https://img.shields.io/badge/JAVASCRIPT-191919?style=for-the-badge&logo=javascript&logoColor=e4e0da&labelColor=191919" alt="JavaScript" height="22"/>
+  <img src="https://img.shields.io/badge/PYTHON-191919?style=for-the-badge&logo=python&logoColor=e4e0da&labelColor=191919" alt="Python" height="22"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-191919?style=for-the-badge&logo=cplusplus&logoColor=e4e0da&labelColor=191919" alt="C++" height="22"/>
+  <img src="https://img.shields.io/badge/HTML5-191919?style=for-the-badge&logo=html5&logoColor=e4e0da&labelColor=191919" alt="HTML5" height="22"/>
+  <img src="https://img.shields.io/badge/CSS3-191919?style=for-the-badge&logo=css&logoColor=e4e0da&labelColor=191919" alt="CSS3" height="22"/>
+  <img src="https://img.shields.io/badge/REACT-191919?style=for-the-badge&logo=react&logoColor=e4e0da&labelColor=191919" alt="React" height="22"/>
+  <img src="https://img.shields.io/badge/NEXT.JS-191919?style=for-the-badge&logo=nextdotjs&logoColor=e4e0da&labelColor=191919" alt="Next.js" height="22"/>
+  <img src="https://img.shields.io/badge/NODE.JS-191919?style=for-the-badge&logo=nodedotjs&logoColor=e4e0da&labelColor=191919" alt="Node.js" height="22"/>
+  <img src="https://img.shields.io/badge/TAILWIND%20CSS-191919?style=for-the-badge&logo=tailwindcss&logoColor=e4e0da&labelColor=191919" alt="Tailwind CSS" height="22"/>
+  <img src="https://img.shields.io/badge/THREE.JS-191919?style=for-the-badge&logo=threedotjs&logoColor=e4e0da&labelColor=191919" alt="Three.js" height="22"/>
+  <img src="https://img.shields.io/badge/BLENDER-191919?style=for-the-badge&logo=blender&logoColor=e4e0da&labelColor=191919" alt="Blender" height="22"/>
+  <img src="https://img.shields.io/badge/SUPABASE-191919?style=for-the-badge&logo=supabase&logoColor=e4e0da&labelColor=191919" alt="Supabase" height="22"/>
+  <img src="https://img.shields.io/badge/MONGODB-191919?style=for-the-badge&logo=mongodb&logoColor=e4e0da&labelColor=191919" alt="MongoDB" height="22"/>
+  <img src="https://img.shields.io/badge/VERCEL-191919?style=for-the-badge&logo=vercel&logoColor=e4e0da&labelColor=191919" alt="Vercel" height="22"/>
+  <img src="https://img.shields.io/badge/DEBIAN-191919?style=for-the-badge&logo=debian&logoColor=e4e0da&labelColor=191919" alt="Debian" height="22"/>
+  <img src="https://img.shields.io/badge/GIT-191919?style=for-the-badge&logo=git&logoColor=e4e0da&labelColor=191919" alt="Git" height="22"/>
+  <img src="https://img.shields.io/badge/GITHUB%20ACTIONS-191919?style=for-the-badge&logo=githubactions&logoColor=e4e0da&labelColor=191919" alt="GitHub Actions" height="22"/>
 
 ### 🏆 GitHub Trophies
 
-<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username=TheVoidJulius&theme=gotham&no-frame=false&no-bg=true&margin-w=4&column=7" alt="GitHub trophies"/></a>
+<img src="assets/cosmic-trophies.svg" width="100%" alt="Trophy poster: GitHub achievements and merged pull requests"/>
+
+<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username=TheVoidJulius&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7" alt="GitHub trophies"/></a>
 
 ### 📊 Statistics
 
-<img src="https://github-readme-stats.shion.dev/api?username=TheVoidJulius&theme=gotham&hide_border=true&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="Pushkar's GitHub stats"/>
-<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=TheVoidJulius&theme=gotham&hide_border=true&layout=compact" height="180" alt="Top languages"/>
+<img src="https://github-readme-stats.shion.dev/api?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="Pushkar's GitHub stats"/>
+<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&layout=compact" height="180" alt="Top languages"/>
 
-<img src="https://streak-stats.demolab.com/?user=TheVoidJulius&theme=gotham&hide_border=true" alt="GitHub streak"/>
+<img src="https://streak-stats.demolab.com/?user=TheVoidJulius&background=191919&ring=d79a3b&fire=b5473f&currStreakNum=e4e0da&sideNums=e4e0da&currStreakLabel=d79a3b&sideLabels=b2a7a6&dates=a18379&stroke=342e2d&hide_border=true" alt="GitHub streak"/>
 
-<img src="https://activity-graph.vercel.app/graph?username=TheVoidJulius&theme=github-compact&hide_border=true&area=true" width="100%" alt="Pushkar's contribution graph"/>
+<img src="https://activity-graph.vercel.app/graph?username=TheVoidJulius&bg_color=191919&color=b2a7a6&title_color=e4e0da&line=b5473f&point=e4e0da&area=true&area_color=d79a3b&hide_border=true" width="100%" alt="Pushkar's contribution graph"/>
 
-<img src="https://komarev.com/ghpvc/?username=TheVoidJulius&style=for-the-badge&color=000000" alt="Profile views"/>
+<img src="https://komarev.com/ghpvc/?username=TheVoidJulius&style=for-the-badge&color=b5473f&label=PROFILE+VIEWS" alt="Profile views"/>
 
 <details>
 <summary><b>🌌 More from the void</b></summary>
