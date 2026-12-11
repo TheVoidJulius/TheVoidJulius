@@ -4,7 +4,6 @@ skin and umber tones, with a red and ember accent.
   cosmic-banner.svg    the fresco sun banner (assets/art/banner.jpg): slow zoom, turning sun, rays, pollen
   cosmic-planet.svg    the Saturn photo (assets/art/saturn.jpg): float, tilt, ring glint, shooting star
   cosmic-divider.svg   a painted strip in the theme colours
-  cosmic-trophies.svg  a poster of trophy cards from GitHub achievements
 """
 import base64
 import math
@@ -182,94 +181,6 @@ def divider_svg():
                 f'opacity="{rnd.uniform(.45, 1):.2f}"/>')
         x += w + rnd.choice([0, 0, 2, 4, 10])
     return _svg(W, H, "Divider", f'  <g transform="skewX(-30)">{out}</g>')
-
-
-# --------------------------------------------------------- trophy poster ---
-
-def _notched(w, h, s=8):
-    return f"M{s} 0H{w - s}V{s}H{w}V{h - s}H{w - s}V{h}H{s}V{h - s}H0V{s}H{s}Z"
-
-
-PIXEL_TROPHY = [
-    "..YYYYYYYY..",
-    "YYYwYYYYYYYY",
-    "Y.YwYYYYYY.Y",
-    "Y.YYYYYYYY.Y",
-    ".YYYYYYYYYY.",
-    "..YYYYYYYY..",
-    "...YYYYYY...",
-    ".....YY.....",
-    ".....YY.....",
-    "...oooooo...",
-    "..oooooooo..",
-]
-
-
-def _pixel_art(rows, px, colors):
-    return "".join(f'<rect x="{c * px}" y="{r * px}" width="{px}" height="{px}" fill="{colors[ch]}"/>'
-                   for r, row in enumerate(rows) for c, ch in enumerate(row) if ch in colors)
-
-
-def trophy_board_svg(achievements, merged_prs):
-    """A sticker-board poster of trophy cards, like a Holopin board."""
-    W, H = 860, 300
-    rnd = random.Random(5)
-    tier_frame = {"x2": ASH, "x3": EMBER, "x4": RED}
-    doodles = ""
-    glyphs = ["{ }", "&lt;/&gt;", "★", "◇", "✦", "()", "#", "λ", "∞", "☾", ";", "~"]
-    for _ in range(70):
-        doodles += (f'<text x="{rnd.uniform(0, W):.0f}" y="{rnd.uniform(0, H):.0f}" '
-                    f'font-size="{rnd.uniform(12, 26):.0f}" fill="{CHARCOAL}" '
-                    f'transform="rotate({rnd.uniform(-30, 30):.0f})" class="mono">{rnd.choice(glyphs)}</text>')
-
-    cards = [{"name": "Open Source", "img": None, "caption": f"{merged_prs:,} PRs merged", "frame": EMBER}]
-    for a in achievements[:6]:
-        cards.append({"name": a["name"], "img": a["img"], "caption": a.get("tier") or "unlocked",
-                      "frame": tier_frame.get(a.get("tier"), PAPER)})
-
-    CW, CH = 128, 158
-    n = len(cards)
-    span = W - 210
-    step = min(CW + 12, span / max(1, n)) if n > 1 else 0
-    x0 = 190 + (span - step * (n - 1) - CW) / 2
-    stack = ""
-    for k in range(4):  # the fanned stack on the left
-        stack += (f'<g transform="translate({28 + k * 22} {58 + k * 10}) rotate({-8 + k * 3} 60 80)">'
-                  f'<path d="{_notched(118, 150)}" fill="#24201f" stroke="{SKIN}" stroke-width="3"/>'
-                  f'<path d="{_notched(96, 96, 6)}" transform="translate(11 12)" fill="{CHARCOAL}"/>'
-                  f'<rect x="20" y="120" width="78" height="10" fill="{SKIN}" opacity=".5"/></g>')
-    body_cards = ""
-    for i, c in enumerate(cards):
-        x = x0 + i * step
-        y = 70 + (14 if i % 2 else 0)
-        rot = rnd.uniform(-5, 5)
-        fr = c["frame"]
-        if c["img"]:
-            art = f'<image x="20" y="18" width="88" height="88" href="data:image/png;base64,{c["img"]}"/>'
-        else:
-            art = ('<g transform="translate(28 24)">'
-                   + _pixel_art(PIXEL_TROPHY, 6, {"Y": EMBER, "w": PAPER, "o": UMBER}) + "</g>")
-        size = min(10.5, (104 / max(1, len(c["name"])) - .3) / .62)
-        body_cards += f"""
-  <g transform="translate({x:.1f} {y}) rotate({rot:.1f} {CW / 2} {CH / 2})">
-    <path d="{_notched(CW, CH)}" transform="translate(5 6)" fill="#000" opacity=".5"/>
-    <path d="{_notched(CW, CH)}" fill="#211d1c" stroke="{fr}" stroke-width="4"/>
-    <path d="{_notched(CW - 24, 100, 6)}" transform="translate(12 12)" fill="{INK}" stroke="{fr}" stroke-opacity=".35" stroke-width="2"/>
-    {art}
-    <rect x="10" y="{CH - 44}" width="{CW - 20}" height="34" fill="{fr}" opacity=".14"/>
-    <text x="{CW / 2}" y="{CH - 29}" class="mono" font-size="{size:.1f}" font-weight="800" letter-spacing=".3" fill="{PAPER}" text-anchor="middle">{escape(c["name"].upper())}</text>
-    <text x="{CW / 2}" y="{CH - 15}" class="mono" font-size="9.5" fill="{fr}" text-anchor="middle">{escape(c["caption"])}</text>
-  </g>"""
-    body = f"""  <defs><clipPath id="tb"><rect width="{W}" height="{H}" rx="14"/></clipPath>
-    <linearGradient id="tbbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f1b1a"/><stop offset="1" stop-color="{INK}"/></linearGradient></defs>
-  <g clip-path="url(#tb)">
-    <rect width="{W}" height="{H}" fill="url(#tbbg)"/>
-    {doodles}
-    {stack}
-    {body_cards}
-  </g>
-  <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{CHARCOAL}"/>"""
-    return _svg(W, H, "Trophy poster", body)
 
 
 # --------------------------------------------------------------- recolor ---

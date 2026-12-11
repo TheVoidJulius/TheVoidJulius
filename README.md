@@ -30,7 +30,7 @@ a one-click video downloader, a friendlier Codeforces editor and a 3D stadium se
 My bio says it all: **rust is future** 🦀, while TypeScript and Python carry today's work.
 
 🚀 Building [**halo-os**](https://github.com/TheVoidJulius/halo-os), [**yoinkit**](https://github.com/TheVoidJulius/yoinkit) and [**crust**](https://github.com/TheVoidJulius/crust)
-<br/>🔀 **190** pull requests merged, inside and outside my own repos<br/>🏅 <b>Pull Shark</b> x4, <b>Galaxy Brain</b> x3, <b>Pair Extraordinaire</b> x3, <b>YOLO</b>
+<br/>🔀 **315** pull requests merged, inside and outside my own repos<br/>🏅 <b>Pull Shark</b> x4, <b>Galaxy Brain</b> x3, <b>Pair Extraordinaire</b> x3, <b>YOLO</b>
 <br/>🧩 Solving problems on [LeetCode](https://leetcode.com/u/pushkar02panwar/)
 
 </td>
@@ -66,7 +66,7 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 ### 🏆 GitHub Trophies
 
-<img src="assets/cosmic-trophies.svg" width="100%" alt="Trophy poster: GitHub achievements and merged pull requests"/>
+<a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
 
 <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username=TheVoidJulius&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7" alt="GitHub trophies"/></a>
 

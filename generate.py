@@ -412,14 +412,11 @@ def _badge(label, logo, height=None):
             f'&logoColor={T["paper"]}&labelColor={T["ink"]}" alt="{escape(label)}"{h}/>')
 
 
-def write_cosmic(u, assets, achievements):
+def write_cosmic(u, assets):
     name = u["name"] or u["login"]
     (assets / "cosmic-banner.svg").write_text(cosmic.banner_svg(name, u["login"]), encoding="utf-8")
     (assets / "cosmic-planet.svg").write_text(cosmic.planet_svg(), encoding="utf-8")
     (assets / "cosmic-divider.svg").write_text(cosmic.divider_svg(), encoding="utf-8")
-    if achievements is not None:  # keep the last good poster if GitHub's page changes
-        (assets / "cosmic-trophies.svg").write_text(
-            cosmic.trophy_board_svg(achievements, u["mergedPRs"]["totalCount"]), encoding="utf-8")
 
 
 def readme(u, achievements):
@@ -477,7 +474,7 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 ### 🏆 GitHub Trophies
 
-<img src="assets/cosmic-trophies.svg" width="100%" alt="Trophy poster: GitHub achievements and merged pull requests"/>
+<a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
 
 <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username={login}&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7" alt="GitHub trophies"/></a>
 
@@ -567,7 +564,7 @@ def main():
         (assets / "badges.svg").write_text(badges_svg(achievements), encoding="utf-8")
     except Exception as e:  # keep the last good shelf if GitHub's page changes
         print(f"badges skipped: {e}")
-    write_cosmic(u, assets, achievements)
+    write_cosmic(u, assets)
     (assets / "trophies.svg").write_text(trophy_svg(trophy_values), encoding="utf-8")
     cards = list(enumerate(featured, 1))
     for n, r in cards:
