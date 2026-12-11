@@ -13,13 +13,16 @@ from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from cosmic import recolor  # noqa: E402
+
 DATA_FILE = ROOT / "data" / "commit-city.json"
 SVG_FILE = ROOT / "assets" / "commit-city.svg"
 LOGIN = os.environ.get("PROFILE_LOGIN", "TheVoidJulius")
 PROFILE_REPO = os.environ.get("PROFILE_REPO", f"{LOGIN}/{LOGIN}").lower()
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 CITY_CAP = 50
-RENDERER_VERSION = 3
+RENDERER_VERSION = 4  # 4: profile-picture palette
 REPOSITORY_LIMIT = 100
 WINDOW_SIZE_DAYS = 30
 
@@ -378,7 +381,7 @@ def main():
         "total_commits": sum(item["commits"] for item in daily),
         "peak_commits": max((item["commits"] for item in daily), default=0),
     }
-    SVG_FILE.write_text(render_city_svg(now, start, end, daily, as_of=as_of), encoding="utf-8")
+    SVG_FILE.write_text(recolor(render_city_svg(now, start, end, daily, as_of=as_of)), encoding="utf-8")
     DATA_FILE.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(
         f"Updated commit city for {LOGIN}: {record['total_commits']} commits "

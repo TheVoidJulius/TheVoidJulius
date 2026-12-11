@@ -546,8 +546,8 @@ def main():
     ist = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)
     by_date = {d["date"]: d["contributionCount"] for d in days}
     today = by_date.get(ist.date().isoformat(), year_days[-1]["contributionCount"] if year_days else 0)
-    (assets / "pixel-room.svg").write_text(pixel_room_svg(ist.hour, today), encoding="utf-8")
-    (assets / "commit-city.svg").write_text(city_svg(days, ist.date().isoformat()), encoding="utf-8")
+    (assets / "pixel-room.svg").write_text(cosmic.recolor(pixel_room_svg(ist.hour, today)), encoding="utf-8")
+    (assets / "commit-city.svg").write_text(cosmic.recolor(city_svg(days, ist.date().isoformat())), encoding="utf-8")
 
     deck = day_stats(days, year_days)
     deck.update({
@@ -558,7 +558,7 @@ def main():
         "since": u["createdAt"][:4],
     })
     (assets / "stats-deck.svg").write_text(stats_deck_svg(deck), encoding="utf-8")
-    (assets / "heatmap.svg").write_text(heatmap_svg(cal["weeks"], stats["total"], current), encoding="utf-8")
+    (assets / "heatmap.svg").write_text(cosmic.recolor(heatmap_svg(cal["weeks"], stats["total"], current)), encoding="utf-8")
     langs, n_langs = all_languages(repos)
     (assets / "languages.svg").write_text(languages_svg(langs, n_langs), encoding="utf-8")
     achievements = None
