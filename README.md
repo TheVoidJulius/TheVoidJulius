@@ -66,18 +66,18 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 ### 🏆 GitHub Trophies
 
-<a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
+<a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius?v=202612121329" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
 
-<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username=TheVoidJulius&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7" alt="GitHub trophies"/></a>
+<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username=TheVoidJulius&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7&v=202612121329" alt="GitHub trophies"/></a>
 
 ### 📊 Statistics
 
-<img src="https://github-readme-stats.shion.dev/api?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="Pushkar's GitHub stats"/>
-<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&layout=compact" height="180" alt="Top languages"/>
+<img src="https://github-readme-stats.shion.dev/api?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&v=202612121329&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="Pushkar's GitHub stats"/>
+<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&v=202612121329&layout=compact" height="180" alt="Top languages"/>
 
-<img src="https://streak-stats.demolab.com/?user=TheVoidJulius&background=191919&ring=d79a3b&fire=b5473f&currStreakNum=e4e0da&sideNums=e4e0da&currStreakLabel=d79a3b&sideLabels=b2a7a6&dates=a18379&stroke=342e2d&hide_border=true" alt="GitHub streak"/>
+<img src="https://streak-stats.demolab.com/?user=TheVoidJulius&background=191919&ring=d79a3b&fire=b5473f&currStreakNum=e4e0da&sideNums=e4e0da&currStreakLabel=d79a3b&sideLabels=b2a7a6&dates=a18379&stroke=342e2d&hide_border=true&v=202612121329" alt="GitHub streak"/>
 
-<img src="https://activity-graph.vercel.app/graph?username=TheVoidJulius&bg_color=191919&color=b2a7a6&title_color=e4e0da&line=b5473f&point=e4e0da&area=true&area_color=d79a3b&hide_border=true" width="100%" alt="Pushkar's contribution graph"/>
+<img src="https://activity-graph.vercel.app/graph?username=TheVoidJulius&bg_color=191919&color=b2a7a6&title_color=e4e0da&line=b5473f&point=e4e0da&area=true&area_color=d79a3b&hide_border=true&v=202612121329" width="100%" alt="Pushkar's contribution graph"/>
 
 <img src="https://komarev.com/ghpvc/?username=TheVoidJulius&style=for-the-badge&color=b5473f&label=PROFILE+VIEWS" alt="Profile views"/>
 
