@@ -381,13 +381,16 @@ def trophy_svg(values):
 """
 
 
+# The widget URLs never change, so GitHub's image proxy (camo) keeps serving an old copy
+# for hours. A version that changes every run gives each refresh a new URL to fetch.
+BUST = f"v={dt.datetime.now(dt.timezone.utc):%Y%m%d%H%M}"
 CARD = (f"bg_color={T['ink']}&title_color={T['paper']}&text_color={T['ash']}&icon_color={T['red']}"
-        f"&ring_color={T['ember']}&hide_border=true")
+        f"&ring_color={T['ember']}&hide_border=true&{BUST}")
 STREAK = (f"background={T['ink']}&ring={T['ember']}&fire={T['red']}&currStreakNum={T['paper']}"
           f"&sideNums={T['paper']}&currStreakLabel={T['ember']}&sideLabels={T['ash']}&dates={T['skin']}"
-          f"&stroke={T['charcoal']}&hide_border=true")
+          f"&stroke={T['charcoal']}&hide_border=true&{BUST}")
 GRAPH = (f"bg_color={T['ink']}&color={T['ash']}&title_color={T['paper']}&line={T['red']}&point={T['paper']}"
-         f"&area=true&area_color={T['ember']}&hide_border=true")
+         f"&area=true&area_color={T['ember']}&hide_border=true&{BUST}")
 TECH = [  # (label, shields logo slug)
     ("Rust", "rust"), ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("Python", "python"),
     ("C++", "cplusplus"), ("HTML5", "html5"), ("CSS3", "css"), ("React", "react"), ("Next.js", "nextdotjs"),
@@ -474,9 +477,9 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 ### 🏆 GitHub Trophies
 
-<a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
+<a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius?{BUST}" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
 
-<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username={login}&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7" alt="GitHub trophies"/></a>
+<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username={login}&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7&{BUST}" alt="GitHub trophies"/></a>
 
 ### 📊 Statistics
 
