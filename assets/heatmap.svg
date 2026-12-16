@@ -516,8 +516,8 @@
   </g>
   <g><animate attributeName="opacity" values="1;.55;1" dur="5s" begin="4.16s" repeatCount="indefinite"/>
     <rect x="828" y="66" width="12" height="12" rx="3" fill="#664e48"><title>4 on 2026-12-13</title></rect>
-    <rect x="828" y="81" width="12" height="12" rx="3" fill="#92746b"><title>17 on 2026-12-14</title></rect>
-    <rect x="828" y="96" width="12" height="12" rx="3" fill="#664e48"><title>1 on 2026-12-15</title></rect>
+    <rect x="828" y="81" width="12" height="12" rx="3" fill="#92746b"><title>15 on 2026-12-14</title></rect>
+    <rect x="828" y="96" width="12" height="12" rx="3" fill="#664e48"><title>3 on 2026-12-15</title></rect>
     <rect x="828" y="111" width="12" height="12" rx="3" fill="#92746b"><title>19 on 2026-12-16</title></rect>
   </g>
   <rect x="798" y="66" width="12" height="12" rx="3" fill="#bd5348"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></rect>

@@ -447,7 +447,7 @@ TECH = [  # (label, shields logo slug)
     ("Git", "git"), ("GitHub Actions", "githubactions"),
 ]
 SPOTIFY_UID = "313xzg26rhoevwmpoo7ni2zfeevq"
-SPOTIFY = (f"https://spotify-github-profile.kittinanx.com/api/view?uid={SPOTIFY_UID}&cover_image=true&theme=default"
+SPOTIFY = (f"https://spotify-github-profile.kittinanx.com/api/view?uid={SPOTIFY_UID}&cover_image=true&theme=novatorem"
            f"&show_offline=true&background_color={T['ink']}&bar_color={T['ember']}&bar_color_cover=false"
            f"&interchange=false&profanity=false&hide_remaster=true&{BUST}")
 LINKS = [  # (label, logo, url)
@@ -524,6 +524,8 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 </td>
 <td width="32%" align="center" valign="middle">
 <img src="assets/cosmic-planet.svg" width="220" alt="Saturn"/>
+<br/>
+<a href="https://open.spotify.com/user/{SPOTIFY_UID}"><img src="{SPOTIFY}" width="250" alt="What I'm listening to on Spotify"/></a>
 </td>
 </tr>
 </table>
@@ -558,12 +560,6 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 <img src="https://streak-stats.demolab.com/?user={login}&{STREAK}" alt="GitHub streak"/>
 
 <img src="https://activity-graph.vercel.app/graph?username={login}&{GRAPH}" width="100%" alt="{escape(first)}'s contribution graph"/>
-
-<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
-
-### 🎧 Now Playing
-
-<a href="https://open.spotify.com/user/{SPOTIFY_UID}"><img src="{SPOTIFY}" alt="What I'm listening to on Spotify right now"/></a>
 
 <img src="https://komarev.com/ghpvc/?username={login}&style=for-the-badge&color={T['red']}&label=PROFILE+VIEWS" alt="Profile views"/>
 
