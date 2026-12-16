@@ -182,54 +182,56 @@ def _wave(W, y, amp, wl, phase):
 
 
 def divider_svg():
-    """A ribbon of gold-and-cream marble (assets/art/marble-flow.jpg) that flows like
-    liquid: a slow drift, a turbulence warp that keeps the swirls moving, a light
-    sweep across the surface and a few glints of glitter."""
-    W, H = 860, 72
-    IW, IH = 1030, 96
+    """A thin line of gold-and-cream marble (assets/art/marble-flow.jpg) streaming
+    along like liquid: the strip loops forever (it alternates with its
+    mirror image, so there is no seam), a turbulence warp keeps the swirls
+    rippling, and the odd glint catches the light."""
+    W, H = 860, 14
+    TW, TH = 900, 20            # one tile of the strip, squashed into a thin streak
     SPLINE = 'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"'
+    img = _jpeg("marble-flow.jpg")
+    y0 = (H - TH) / 2
+    tiles = "".join(  # the image is embedded once and reused; odd tiles are mirrored
+        f'<use href="#tile" transform="translate({(k + 1) * TW} 0) scale(-1 1)"/>' if k % 2
+        else f'<use href="#tile" x="{k * TW}"/>'
+        for k in range(3))
     rnd = random.Random(8)
     glints = "".join(
-        f'<circle cx="{rnd.uniform(70, W - 70):.0f}" cy="{rnd.uniform(18, H - 18):.0f}" r="{rnd.uniform(1, 2.2):.1f}" '
+        f'<circle cx="{rnd.uniform(120, W - 120):.0f}" cy="{H / 2 + rnd.uniform(-2, 2):.1f}" r="1.1" '
         f'fill="#fff6e0" filter="url(#glow)" opacity="0">'
-        f'<animate attributeName="opacity" values="0;1;0" dur="{rnd.uniform(2.5, 4.5):.1f}s" '
-        f'begin="{rnd.uniform(0, 6):.1f}s" repeatCount="indefinite"/></circle>'
-        for _ in range(9))
+        f'<animate attributeName="opacity" values="0;.9;0;0" keyTimes="0;.08;.16;1" dur="{rnd.uniform(7, 10):.1f}s" '
+        f'begin="{rnd.uniform(0, 8):.1f}s" repeatCount="indefinite"/></circle>'
+        for _ in range(3))
     body = f"""  <defs>
-    <filter id="liquid" x="-5%" y="-20%" width="110%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="noise">
-        <animate attributeName="baseFrequency" values="0.004 0.012;0.0065 0.02;0.004 0.012" dur="18s" {SPLINE} repeatCount="indefinite"/>
+    <image id="tile" href="{img}" x="0" y="{y0}" width="{TW}" height="{TH}" preserveAspectRatio="none"/>
+    <filter id="liquid" x="-2%" y="-60%" width="104%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.08" numOctaves="1" seed="7" result="noise">
+        <animate attributeName="baseFrequency" values="0.008 0.08;0.014 0.14;0.008 0.08" dur="6s" {SPLINE} repeatCount="indefinite"/>
       </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="glow" x="-300%" y="-300%" width="700%" height="700%">
-      <feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="glow" x="-400%" y="-400%" width="900%" height="900%">
+      <feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <linearGradient id="ends" x1="0" x2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".14" stop-color="#fff"/>
-      <stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/>
+      <stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="sides" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".28" stop-color="#fff"/>
-      <stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/>
+      <stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <mask id="fadeX"><rect width="{W}" height="{H}" fill="url(#ends)"/></mask>
     <mask id="fadeY"><rect width="{W}" height="{H}" fill="url(#sides)"/></mask>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
   </defs>
   <g mask="url(#fadeX)">
     <g mask="url(#fadeY)">
       <g filter="url(#liquid)">
-        <image href="{_jpeg('marble-flow.jpg')}" x="0" y="{(H - IH) / 2:.0f}" width="{IW}" height="{IH}" preserveAspectRatio="none">
-          <animate attributeName="x" values="0;{W - IW};0" dur="36s" {SPLINE} repeatCount="indefinite"/>
-        </image>
+        <g>
+          {tiles}
+          <animateTransform attributeName="transform" type="translate" values="0 0;-{2 * TW} 0" dur="9s" repeatCount="indefinite"/>
+        </g>
       </g>
-      <rect x="-200" y="0" width="160" height="{H}" fill="url(#sweep)" transform="skewX(-20)">
-        <animate attributeName="x" values="-200;-200;{W + 200}" keyTimes="0;.55;1" dur="9s" repeatCount="indefinite"/>
-      </rect>
     </g>
     {glints}
   </g>"""
