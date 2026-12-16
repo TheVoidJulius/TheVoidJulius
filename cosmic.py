@@ -185,7 +185,9 @@ def divider_svg():
     """A thin line of gold-and-cream marble (assets/art/marble-flow.jpg) streaming
     along like liquid: the strip loops forever (it alternates with its
     mirror image, so there is no seam), a turbulence warp keeps the swirls
-    rippling, and the odd glint catches the light."""
+    wobbling (the noise
+    field slides and breathes, so the ripples travel instead of re-rolling), and the odd
+    glint catches the light."""
     W, H = 860, 14
     TW, TH = 900, 20            # one tile of the strip, squashed into a thin streak
     SPLINE = 'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"'
@@ -204,11 +206,15 @@ def divider_svg():
         for _ in range(3))
     body = f"""  <defs>
     <image id="tile" href="{img}" x="0" y="{y0}" width="{TW}" height="{TH}" preserveAspectRatio="none"/>
-    <filter id="liquid" x="-2%" y="-60%" width="104%" height="220%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.08" numOctaves="1" seed="7" result="noise">
-        <animate attributeName="baseFrequency" values="0.008 0.08;0.014 0.14;0.008 0.08" dur="6s" {SPLINE} repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    <filter id="liquid" filterUnits="userSpaceOnUse" x="-500" y="-12" width="1900" height="{H + 24}"
+            color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.2" numOctaves="1" seed="4" result="field"/>
+      <feOffset in="field" dx="0" result="noise">
+        <animate attributeName="dx" values="0;-420;0" dur="14s" {SPLINE} repeatCount="indefinite"/>
+      </feOffset>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G">
+        <animate attributeName="scale" values="6;11;6" dur="5s" {SPLINE} repeatCount="indefinite"/>
+      </feDisplacementMap>
     </filter>
     <filter id="glow" x="-400%" y="-400%" width="900%" height="900%">
       <feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -229,7 +235,7 @@ def divider_svg():
       <g filter="url(#liquid)">
         <g>
           {tiles}
-          <animateTransform attributeName="transform" type="translate" values="0 0;-{2 * TW} 0" dur="9s" repeatCount="indefinite"/>
+          <animateTransform attributeName="transform" type="translate" values="0 0;-{2 * TW} 0" dur="26s" repeatCount="indefinite"/>
         </g>
       </g>
     </g>
