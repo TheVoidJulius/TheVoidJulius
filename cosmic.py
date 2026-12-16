@@ -3,7 +3,7 @@ skin and umber tones, with a red and ember accent.
 
   cosmic-banner.svg    the fresco sun banner (assets/art/banner.jpg): slow zoom, turning sun, rays, pollen
   cosmic-planet.svg    the Saturn photo (assets/art/saturn.jpg): float, tilt, ring glint, shooting star
-  cosmic-divider.svg   animated flow lines in the theme colours
+  cosmic-divider.svg   the marble strip (assets/art/marble-flow.jpg) flowing like liquid
 """
 import base64
 import math
@@ -182,54 +182,56 @@ def _wave(W, y, amp, wl, phase):
 
 
 def divider_svg():
-    """Light flowing between sections: soft glowing ribbons that slowly sway,
-    lit by a sheen that drifts along them, with streaks of light racing through."""
-    W, H = 860, 64
-    y = H / 2
+    """A ribbon of gold-and-cream marble (assets/art/marble-flow.jpg) that flows like
+    liquid: a slow drift, a turbulence warp that keeps the swirls moving, a light
+    sweep across the surface and a few glints of glitter."""
+    W, H = 860, 72
+    IW, IH = 1030, 96
     SPLINE = 'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"'
-    ribbons = [  # amplitude, wavelength, phase, width, sway (s), opacity
-        (14, 430, 0, 2.4, 14, 1),
-        (10, 300, 120, 1.6, 18, .8),
-        (17, 560, 260, 1.1, 22, .55),
-    ]
-    glow, core = "", ""
-    for i, (amp, wl, ph, sw, dur, op) in enumerate(ribbons):
-        a, b = _wave(W, y, amp, wl, ph), _wave(W, y, -amp, wl, ph + wl / 5)
-        sway = f'<animate attributeName="d" values="{a};{b};{a}" dur="{dur}s" {SPLINE} repeatCount="indefinite"/>'
-        glow += (f'<path d="{a}" fill="none" stroke="url(#sheen)" stroke-width="{sw * 4:.1f}" '
-                 f'opacity="{op * .55:.2f}" filter="url(#bloom)">{sway}</path>')
-        core += (f'<path d="{a}" fill="none" stroke="url(#sheen)" stroke-width="{sw}" stroke-linecap="round" '
-                 f'opacity="{op}">{sway}</path>')
-        if i < 2:  # a streak of light racing along the ribbon
-            streak = (f'<path d="{a}" pathLength="1000" fill="none" stroke="{PAPER}" stroke-width="{sw + .6:.1f}" '
-                      f'stroke-linecap="round" stroke-dasharray="70 930" filter="url(#soft)">{sway}'
-                      f'<animate attributeName="stroke-dashoffset" values="1000;0" dur="{5.5 + i * 2}s" '
-                      f'begin="{i * 1.7}s" calcMode="spline" keyTimes="0;1" keySplines=".6 0 .4 1" repeatCount="indefinite"/>'
-                      f'</path>')
-            core += streak
+    rnd = random.Random(8)
+    glints = "".join(
+        f'<circle cx="{rnd.uniform(70, W - 70):.0f}" cy="{rnd.uniform(18, H - 18):.0f}" r="{rnd.uniform(1, 2.2):.1f}" '
+        f'fill="#fff6e0" filter="url(#glow)" opacity="0">'
+        f'<animate attributeName="opacity" values="0;1;0" dur="{rnd.uniform(2.5, 4.5):.1f}s" '
+        f'begin="{rnd.uniform(0, 6):.1f}s" repeatCount="indefinite"/></circle>'
+        for _ in range(9))
     body = f"""  <defs>
-    <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="0" spreadMethod="reflect">
-      <stop offset="0" stop-color="{UMBER}"/>
-      <stop offset=".3" stop-color="{RED}"/>
-      <stop offset=".5" stop-color="{EMBER}"/>
-      <stop offset=".62" stop-color="#f3d9a4"/>
-      <stop offset=".75" stop-color="{EMBER}"/>
-      <stop offset="1" stop-color="{RED}"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;{W * 2} 0" dur="16s" repeatCount="indefinite"/>
-    </linearGradient>
-    <filter id="bloom" x="-5%" y="-150%" width="110%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>
-    <filter id="soft" x="-5%" y="-150%" width="110%" height="400%">
-      <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="liquid" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="7" result="noise">
+        <animate attributeName="baseFrequency" values="0.004 0.012;0.0065 0.02;0.004 0.012" dur="18s" {SPLINE} repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <linearGradient id="fade" x1="0" x2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/>
-      <stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    <filter id="glow" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="ends" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".14" stop-color="#fff"/>
+      <stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <mask id="edges"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
+    <linearGradient id="sides" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".28" stop-color="#fff"/>
+      <stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fadeX"><rect width="{W}" height="{H}" fill="url(#ends)"/></mask>
+    <mask id="fadeY"><rect width="{W}" height="{H}" fill="url(#sides)"/></mask>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <g mask="url(#edges)">
-    {glow}
-    {core}
+  <g mask="url(#fadeX)">
+    <g mask="url(#fadeY)">
+      <g filter="url(#liquid)">
+        <image href="{_jpeg('marble-flow.jpg')}" x="0" y="{(H - IH) / 2:.0f}" width="{IW}" height="{IH}" preserveAspectRatio="none">
+          <animate attributeName="x" values="0;{W - IW};0" dur="36s" {SPLINE} repeatCount="indefinite"/>
+        </image>
+      </g>
+      <rect x="-200" y="0" width="160" height="{H}" fill="url(#sweep)" transform="skewX(-20)">
+        <animate attributeName="x" values="-200;-200;{W + 200}" keyTimes="0;.55;1" dur="9s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    {glints}
   </g>"""
     return _svg(W, H, "Divider", body)
 
