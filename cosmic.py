@@ -182,41 +182,54 @@ def _wave(W, y, amp, wl, phase):
 
 
 def divider_svg():
-    """Flowing lines between sections: waves that breathe, dashes that stream
-    left to right, and a spark riding the main line."""
-    W, H = 860, 36
+    """Light flowing between sections: soft glowing ribbons that slowly sway,
+    lit by a sheen that drifts along them, with streaks of light racing through."""
+    W, H = 860, 64
     y = H / 2
-    lines = [  # colour, amplitude, wavelength, width, dash, flow speed (s), opacity
-        (RED, 9, 300, 2.2, "70 30", 6, .95),
-        (EMBER, 6, 220, 1.6, "34 22", 4.5, .85),
-        (SKIN, 11, 380, 1.2, "14 18", 8, .6),
-        (ASH, 4, 170, 1, "6 14", 3.5, .5),
+    SPLINE = 'calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"'
+    ribbons = [  # amplitude, wavelength, phase, width, sway (s), opacity
+        (14, 430, 0, 2.4, 14, 1),
+        (10, 300, 120, 1.6, 18, .8),
+        (17, 560, 260, 1.1, 22, .55),
     ]
-    paths = ""
-    for i, (c, amp, wl, sw, dash, dur, op) in enumerate(lines):
-        a, b = _wave(W, y, amp, wl, i * 47), _wave(W, y, -amp, wl, i * 47)
-        period = sum(float(v) for v in dash.split())
-        paths += (
-            f'<path d="{a}" fill="none" stroke="{c}" stroke-width="{sw}" stroke-linecap="round" '
-            f'stroke-dasharray="{dash}" opacity="{op}">'
-            f'<animate attributeName="d" values="{a};{b};{a}" dur="{7 + i * 2.5}s" {EASE} repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke-dashoffset" values="{period * 4};0" dur="{dur}s" repeatCount="indefinite"/>'
-            f'</path>')
-    main = _wave(W, y, 9, 300, 0)
+    glow, core = "", ""
+    for i, (amp, wl, ph, sw, dur, op) in enumerate(ribbons):
+        a, b = _wave(W, y, amp, wl, ph), _wave(W, y, -amp, wl, ph + wl / 5)
+        sway = f'<animate attributeName="d" values="{a};{b};{a}" dur="{dur}s" {SPLINE} repeatCount="indefinite"/>'
+        glow += (f'<path d="{a}" fill="none" stroke="url(#sheen)" stroke-width="{sw * 4:.1f}" '
+                 f'opacity="{op * .55:.2f}" filter="url(#bloom)">{sway}</path>')
+        core += (f'<path d="{a}" fill="none" stroke="url(#sheen)" stroke-width="{sw}" stroke-linecap="round" '
+                 f'opacity="{op}">{sway}</path>')
+        if i < 2:  # a streak of light racing along the ribbon
+            streak = (f'<path d="{a}" pathLength="1000" fill="none" stroke="{PAPER}" stroke-width="{sw + .6:.1f}" '
+                      f'stroke-linecap="round" stroke-dasharray="70 930" filter="url(#soft)">{sway}'
+                      f'<animate attributeName="stroke-dashoffset" values="1000;0" dur="{5.5 + i * 2}s" '
+                      f'begin="{i * 1.7}s" calcMode="spline" keyTimes="0;1" keySplines=".6 0 .4 1" repeatCount="indefinite"/>'
+                      f'</path>')
+            core += streak
     body = f"""  <defs>
+    <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="0" spreadMethod="reflect">
+      <stop offset="0" stop-color="{UMBER}"/>
+      <stop offset=".3" stop-color="{RED}"/>
+      <stop offset=".5" stop-color="{EMBER}"/>
+      <stop offset=".62" stop-color="#f3d9a4"/>
+      <stop offset=".75" stop-color="{EMBER}"/>
+      <stop offset="1" stop-color="{RED}"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;{W * 2} 0" dur="16s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="bloom" x="-5%" y="-150%" width="110%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="soft" x="-5%" y="-150%" width="110%" height="400%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <linearGradient id="fade" x1="0" x2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/>
-      <stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/>
+      <stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <mask id="edges"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
-    <radialGradient id="spark"><stop offset="0" stop-color="{PAPER}"/><stop offset=".4" stop-color="{EMBER}"/>
-      <stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient>
   </defs>
   <g mask="url(#edges)">
-    {paths}
-    <circle r="6" fill="url(#spark)">
-      <animateMotion dur="5s" repeatCount="indefinite" path="{main}"/>
-    </circle>
+    {glow}
+    {core}
   </g>"""
     return _svg(W, H, "Divider", body)
 
