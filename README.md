@@ -30,13 +30,36 @@ a one-click video downloader, a friendlier Codeforces editor and a 3D stadium se
 My bio says it all: **rust is future** 🦀, while TypeScript and Python carry today's work.
 
 🚀 Building [**halo-os**](https://github.com/TheVoidJulius/halo-os), [**yoinkit**](https://github.com/TheVoidJulius/yoinkit) and [**crust**](https://github.com/TheVoidJulius/crust)
-<br/>🔀 **207** pull requests merged, inside and outside my own repos<br/>🏅 <b>Galaxy Brain</b> x4, <b>Pull Shark</b> x4, <b>Pair Extraordinaire</b> x3, <b>YOLO</b>
+<br/>🔀 Merged contributions to **Microsoft**, **NVIDIA**, **Azure** and **.NET**, plus more open-source projects<br/>🏅 <b>Galaxy Brain</b> x4, <b>Pull Shark</b> x4, <b>Pair Extraordinaire</b> x3, <b>YOLO</b>
 <br/>🧩 Solving problems on [LeetCode](https://leetcode.com/u/pushkar02panwar/)
 
 </td>
 <td width="32%" align="center" valign="middle">
 <img src="assets/cosmic-planet.svg" width="220" alt="Saturn"/>
 </td>
+</tr>
+</table>
+
+<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
+
+### 🌍 Open Source
+
+<table>
+<tr>
+<td align="center" width="16%"><a href="https://github.com/microsoft/hve-core/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/microsoft.png?size=96" width="46" alt="microsoft"/><br/><sub><b>Microsoft</b><br/>hve-core</sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/NVIDIA/skills/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/NVIDIA.png?size=96" width="46" alt="NVIDIA"/><br/><sub><b>NVIDIA</b><br/>skills</sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/Azure/enterprise-azure-policy-as-code/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/Azure.png?size=96" width="46" alt="Azure"/><br/><sub><b>Azure</b><br/>enterprise-azure-policy-as-code</sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/dotnet/docs/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/dotnet.png?size=96" width="46" alt="dotnet"/><br/><sub><b>.NET</b><br/>docs</sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/dani-garcia/vaultwarden/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/dani-garcia.png?size=96" width="46" alt="dani-garcia"/><br/><sub><b>vaultwarden</b></sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/web-scrobbler/web-scrobbler/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/web-scrobbler.png?size=96" width="46" alt="web-scrobbler"/><br/><sub><b>web-scrobbler</b></sub></a></td>
+</tr>
+<tr>
+<td align="center" width="16%"><a href="https://github.com/mxsm/rocketmq-rust/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/mxsm.png?size=96" width="46" alt="mxsm"/><br/><sub><b>rocketmq-rust</b></sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/petl-developers/petl/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/petl-developers.png?size=96" width="46" alt="petl-developers"/><br/><sub><b>petl</b></sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/GamehunterKaan/AutoPWN-Suite/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/GamehunterKaan.png?size=96" width="46" alt="GamehunterKaan"/><br/><sub><b>AutoPWN-Suite</b></sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/AcademySoftwareFoundation/rez/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/AcademySoftwareFoundation.png?size=96" width="46" alt="AcademySoftwareFoundation"/><br/><sub><b>rez</b></sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/Aletheore/Aletheore/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/Aletheore.png?size=96" width="46" alt="Aletheore"/><br/><sub><b>Aletheore</b></sub></a></td>
+<td align="center" width="16%"><a href="https://github.com/yfosp/start-here/pulls?q=is%3Apr+is%3Amerged+author%3ATheVoidJulius"><img src="https://github.com/yfosp.png?size=96" width="46" alt="yfosp"/><br/><sub><b>start-here</b></sub></a></td>
 </tr>
 </table>
 
@@ -64,20 +87,24 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
   <img src="https://img.shields.io/badge/GIT-191919?style=for-the-badge&logo=git&logoColor=e4e0da&labelColor=191919" alt="Git" height="22"/>
   <img src="https://img.shields.io/badge/GITHUB%20ACTIONS-191919?style=for-the-badge&logo=githubactions&logoColor=e4e0da&labelColor=191919" alt="GitHub Actions" height="22"/>
 
+<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
+
 ### 🏆 GitHub Trophies
 
-<a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius?v=202612160256" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
+<a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius?v=202612160737" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
 
-<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username=TheVoidJulius&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7&v=202612160256" alt="GitHub trophies"/></a>
+<a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username=TheVoidJulius&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7&v=202612160737" alt="GitHub trophies"/></a>
+
+<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
 
 ### 📊 Statistics
 
-<img src="https://github-readme-stats.shion.dev/api?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&v=202612160256&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="Pushkar's GitHub stats"/>
-<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&v=202612160256&layout=compact" height="180" alt="Top languages"/>
+<img src="https://github-readme-stats.shion.dev/api?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&v=202612160737&include_all_commits=true&count_private=true&show_icons=true" height="180" alt="Pushkar's GitHub stats"/>
+<img src="https://github-readme-stats.shion.dev/api/top-langs/?username=TheVoidJulius&bg_color=191919&title_color=e4e0da&text_color=b2a7a6&icon_color=b5473f&ring_color=d79a3b&hide_border=true&v=202612160737&layout=compact" height="180" alt="Top languages"/>
 
-<img src="https://streak-stats.demolab.com/?user=TheVoidJulius&background=191919&ring=d79a3b&fire=b5473f&currStreakNum=e4e0da&sideNums=e4e0da&currStreakLabel=d79a3b&sideLabels=b2a7a6&dates=a18379&stroke=342e2d&hide_border=true&v=202612160256" alt="GitHub streak"/>
+<img src="https://streak-stats.demolab.com/?user=TheVoidJulius&background=191919&ring=d79a3b&fire=b5473f&currStreakNum=e4e0da&sideNums=e4e0da&currStreakLabel=d79a3b&sideLabels=b2a7a6&dates=a18379&stroke=342e2d&hide_border=true&v=202612160737" alt="GitHub streak"/>
 
-<img src="https://activity-graph.vercel.app/graph?username=TheVoidJulius&bg_color=191919&color=b2a7a6&title_color=e4e0da&line=b5473f&point=e4e0da&area=true&area_color=d79a3b&hide_border=true&v=202612160256" width="100%" alt="Pushkar's contribution graph"/>
+<img src="https://activity-graph.vercel.app/graph?username=TheVoidJulius&bg_color=191919&color=b2a7a6&title_color=e4e0da&line=b5473f&point=e4e0da&area=true&area_color=d79a3b&hide_border=true&v=202612160737" width="100%" alt="Pushkar's contribution graph"/>
 
 <img src="https://komarev.com/ghpvc/?username=TheVoidJulius&style=for-the-badge&color=b5473f&label=PROFILE+VIEWS" alt="Profile views"/>
 

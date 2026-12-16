@@ -86,6 +86,54 @@ def graphql():
     return res["data"]["user"]
 
 
+OSS_QUERY = """
+query($q: String!) {
+  search(query: $q, type: ISSUE, first: 100) {
+    nodes { ... on PullRequest { repository { nameWithOwner name stargazerCount owner { login } } } }
+  }
+}
+"""
+# Orgs to lead the open-source section with, and how to spell their names.
+OSS_FIRST = ["microsoft", "NVIDIA", "Azure", "dotnet", "cloudflare", "dapr"]
+OSS_NAMES = {"microsoft": "Microsoft", "NVIDIA": "NVIDIA", "Azure": "Azure", "dotnet": ".NET",
+             "cloudflare": "Cloudflare", "dapr": "Dapr"}
+OSS_MIN_STARS = 100   # skip small personal repos
+OSS_MAX = 12
+
+
+def open_source():
+    """Repos outside my account where I have merged pull requests, big orgs first."""
+    body = json.dumps({"query": OSS_QUERY, "variables": {
+        "q": f"author:{USER} is:pr is:merged -user:{USER}"}}).encode()
+    res = json.loads(fetch("https://api.github.com/graphql", body))
+    repos = {}
+    for n in (res.get("data") or {}).get("search", {}).get("nodes", []):
+        r = n.get("repository")
+        if r and r["stargazerCount"] >= OSS_MIN_STARS:
+            repos[r["nameWithOwner"]] = r
+    rank = {o.lower(): i for i, o in enumerate(OSS_FIRST)}
+    return sorted(repos.values(), key=lambda r: (rank.get(r["owner"]["login"].lower(), len(rank)),
+                                                 -r["stargazerCount"]))[:OSS_MAX]
+
+
+def _oss_label(r):
+    """Big orgs get their name over the repo; everyone else just the repo name."""
+    owner = r["owner"]["login"]
+    if owner in OSS_NAMES:
+        return f"<b>{escape(OSS_NAMES[owner])}</b><br/>{escape(r['name'])}"
+    return f"<b>{escape(r['name'])}</b>"
+
+
+def oss_html(repos, login):
+    cells = [
+        f'<td align="center" width="16%"><a href="https://github.com/{r["nameWithOwner"]}/pulls?q=is%3Apr+is%3Amerged+author%3A{login}">'
+        f'<img src="https://github.com/{r["owner"]["login"]}.png?size=96" width="46" alt="{escape(r["owner"]["login"])}"/>'
+        f'<br/><sub>{_oss_label(r)}</sub></a></td>'
+        for r in repos]
+    rows = ["<tr>\n" + "\n".join(cells[i:i + 6]) + "\n</tr>" for i in range(0, len(cells), 6)]
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
+
+
 HISTORY_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
@@ -422,10 +470,17 @@ def write_cosmic(u, assets):
     (assets / "cosmic-divider.svg").write_text(cosmic.divider_svg(), encoding="utf-8")
 
 
-def readme(u, achievements):
+def readme(u, achievements, oss):
     login = u["login"]
     first = (u["name"] or login).split()[0]
-    merged = u["mergedPRs"]["totalCount"]
+    big = []
+    for r in oss:
+        o = r["owner"]["login"]
+        if o in OSS_NAMES and OSS_NAMES[o] not in big:
+            big.append(OSS_NAMES[o])
+    orgs = (", ".join(f"**{b}**" for b in big[:-1]) + f" and **{big[-1]}**") if len(big) > 1 else "".join(f"**{b}**" for b in big)
+    oss_line = (f"<br/>🔀 Merged contributions to {orgs}, plus more open-source projects" if big
+                else "<br/>🔀 Contributing to open-source projects across GitHub")
     links = "\n".join(f'  <a href="{url}">{_badge(label, logo)}</a>' for label, logo, url in LINKS)
     tech = "\n".join(f"  {_badge(label, logo, 22)}" for label, logo in TECH)
     badge_names = ", ".join(f"<b>{escape(a['name'])}</b>{' ' + a['tier'] if a.get('tier') else ''}"
@@ -459,7 +514,7 @@ a one-click video downloader, a friendlier Codeforces editor and a 3D stadium se
 My bio says it all: **rust is future** 🦀, while TypeScript and Python carry today's work.
 
 🚀 Building [**halo-os**](https://github.com/{login}/halo-os), [**yoinkit**](https://github.com/{login}/yoinkit) and [**crust**](https://github.com/{login}/crust)
-<br/>🔀 **{merged:,}** pull requests merged, inside and outside my own repos{badge_line}
+{oss_line}{badge_line}
 <br/>🧩 Solving problems on [LeetCode](https://leetcode.com/u/pushkar02panwar/)
 
 </td>
@@ -471,15 +526,25 @@ My bio says it all: **rust is future** 🦀, while TypeScript and Python carry t
 
 <img src="assets/cosmic-divider.svg" width="100%" alt=""/>
 
+### 🌍 Open Source
+
+{oss_html(oss, login) if oss else ""}
+
+<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
+
 ### 🛰️ Technologies
 
 {tech}
+
+<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
 
 ### 🏆 GitHub Trophies
 
 <a href="https://holopin.io/@thevoidjulius"><img src="https://holopin.me/thevoidjulius?{BUST}" width="100%" alt="@thevoidjulius's Holopin board: a link to the full Holopin profile"/></a>
 
 <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-trophies.vercel.app/?username={login}&theme=alduin&no-frame=true&no-bg=true&margin-w=6&column=7&{BUST}" alt="GitHub trophies"/></a>
+
+<img src="assets/cosmic-divider.svg" width="100%" alt=""/>
 
 ### 📊 Statistics
 
@@ -572,7 +637,12 @@ def main():
     cards = list(enumerate(featured, 1))
     for n, r in cards:
         (assets / f"card-{n:02d}.svg").write_text(repo_svg(n, r), encoding="utf-8")
-    (OUT / "README.md").write_text(readme(u, achievements), encoding="utf-8")
+    try:
+        oss = open_source()
+    except Exception as e:  # a search hiccup shouldn't blank the section: keep the last README
+        print(f"open-source search skipped: {e}")
+    else:
+        (OUT / "README.md").write_text(readme(u, achievements, oss), encoding="utf-8")
     print(f"{u['login']}: {stars} stars, {stats['total']} contributions, "
           f"streak {current} (best {longest}), {len(cards)} repo cards")
 

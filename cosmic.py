@@ -3,7 +3,7 @@ skin and umber tones, with a red and ember accent.
 
   cosmic-banner.svg    the fresco sun banner (assets/art/banner.jpg): slow zoom, turning sun, rays, pollen
   cosmic-planet.svg    the Saturn photo (assets/art/saturn.jpg): float, tilt, ring glint, shooting star
-  cosmic-divider.svg   a painted strip in the theme colours
+  cosmic-divider.svg   animated flow lines in the theme colours
 """
 import base64
 import math
@@ -170,17 +170,55 @@ def planet_svg():
     return _svg(W, H, "Saturn", body)
 
 
+def _wave(W, y, amp, wl, phase):
+    """A smooth sine-like path: one Q then T segments every half wavelength."""
+    x0 = -wl + phase % wl
+    d = f"M{x0:.1f} {y}Q{x0 + wl / 4:.1f} {y - amp:.1f} {x0 + wl / 2:.1f} {y}"
+    x = x0 + wl / 2
+    while x < W + wl:
+        x += wl / 2
+        d += f"T{x:.1f} {y}"
+    return d
+
+
 def divider_svg():
-    W, H = 860, 10
-    rnd = random.Random(3)
-    colors = [RED, EMBER, PAPER, ASH, SKIN, UMBER]
-    out, x = "", 0
-    while x < W:
-        w = rnd.uniform(8, 46)
-        out += (f'<rect x="{x:.1f}" y="0" width="{w:.1f}" height="{H}" fill="{rnd.choice(colors)}" '
-                f'opacity="{rnd.uniform(.45, 1):.2f}"/>')
-        x += w + rnd.choice([0, 0, 2, 4, 10])
-    return _svg(W, H, "Divider", f'  <g transform="skewX(-30)">{out}</g>')
+    """Flowing lines between sections: waves that breathe, dashes that stream
+    left to right, and a spark riding the main line."""
+    W, H = 860, 36
+    y = H / 2
+    lines = [  # colour, amplitude, wavelength, width, dash, flow speed (s), opacity
+        (RED, 9, 300, 2.2, "70 30", 6, .95),
+        (EMBER, 6, 220, 1.6, "34 22", 4.5, .85),
+        (SKIN, 11, 380, 1.2, "14 18", 8, .6),
+        (ASH, 4, 170, 1, "6 14", 3.5, .5),
+    ]
+    paths = ""
+    for i, (c, amp, wl, sw, dash, dur, op) in enumerate(lines):
+        a, b = _wave(W, y, amp, wl, i * 47), _wave(W, y, -amp, wl, i * 47)
+        period = sum(float(v) for v in dash.split())
+        paths += (
+            f'<path d="{a}" fill="none" stroke="{c}" stroke-width="{sw}" stroke-linecap="round" '
+            f'stroke-dasharray="{dash}" opacity="{op}">'
+            f'<animate attributeName="d" values="{a};{b};{a}" dur="{7 + i * 2.5}s" {EASE} repeatCount="indefinite"/>'
+            f'<animate attributeName="stroke-dashoffset" values="{period * 4};0" dur="{dur}s" repeatCount="indefinite"/>'
+            f'</path>')
+    main = _wave(W, y, 9, 300, 0)
+    body = f"""  <defs>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/>
+      <stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edges"><rect width="{W}" height="{H}" fill="url(#fade)"/></mask>
+    <radialGradient id="spark"><stop offset="0" stop-color="{PAPER}"/><stop offset=".4" stop-color="{EMBER}"/>
+      <stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g mask="url(#edges)">
+    {paths}
+    <circle r="6" fill="url(#spark)">
+      <animateMotion dur="5s" repeatCount="indefinite" path="{main}"/>
+    </circle>
+  </g>"""
+    return _svg(W, H, "Divider", body)
 
 
 # --------------------------------------------------------------- recolor ---
