@@ -30,7 +30,7 @@
   <rect width="860" height="211" rx="22" fill="url(#bgM)"/>
   <rect x="1" y="1" width="858" height="209" rx="21" fill="none" stroke="url(#foilM)" stroke-width="2"/>
   <text x="24" y="38" class="mono" font-size="12" letter-spacing="3" fill="url(#foilM)">HEATMAP</text>
-  <text x="836" y="38" class="mono" font-size="10" letter-spacing="1" fill="#6c534c" text-anchor="end">9,748 contributions in the last year</text>
+  <text x="836" y="38" class="mono" font-size="10" letter-spacing="1" fill="#6c534c" text-anchor="end">9,749 contributions in the last year</text>
   <text x="40" y="91" class="mono" font-size="9" fill="#6c534c" text-anchor="end">Mon</text>
   <text x="40" y="121" class="mono" font-size="9" fill="#6c534c" text-anchor="end">Wed</text>
   <text x="40" y="151" class="mono" font-size="9" fill="#6c534c" text-anchor="end">Fri</text>
@@ -518,11 +518,12 @@
     <rect x="828" y="66" width="12" height="12" rx="3" fill="#664e48"><title>1 on 2026-12-20</title></rect>
     <rect x="828" y="81" width="12" height="12" rx="3" fill="#92746b"><title>11 on 2026-12-21</title></rect>
     <rect x="828" y="96" width="12" height="12" rx="3" fill="#664e48"><title>2 on 2026-12-22</title></rect>
+    <rect x="828" y="111" width="12" height="12" rx="3" fill="#664e48"><title>1 on 2026-12-23</title></rect>
   </g>
   <rect x="783" y="66" width="12" height="12" rx="3" fill="#bd5348"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></rect>
-  <rect x="826.5" y="94.5" width="15" height="15" rx="4" fill="none" stroke="#f1d295" stroke-width="1.5"/>
+  <rect x="826.5" y="109.5" width="15" height="15" rx="4" fill="none" stroke="#f1d295" stroke-width="1.5"/>
   <rect x="48" y="184" width="10" height="10" rx="2" fill="#bd5348"/><text x="64" y="193" class="mono" font-size="10" fill="#a48a81">best day 455 on Nov 29, 2026</text>
-  <rect x="348" y="184" width="10" height="10" rx="2" fill="none" stroke="#f1d295" stroke-width="1.5"/><text x="364" y="193" class="mono" font-size="10" fill="#a48a81">today · streak 3 days</text>
+  <rect x="348" y="184" width="10" height="10" rx="2" fill="none" stroke="#f1d295" stroke-width="1.5"/><text x="364" y="193" class="mono" font-size="10" fill="#a48a81">today · streak 4 days</text>
   <text x="737" y="193" class="mono" font-size="10" fill="#6c534c" text-anchor="end">less</text>
   <rect x="745" y="184" width="11" height="11" rx="2" fill="#312825"/>
   <rect x="760" y="184" width="11" height="11" rx="2" fill="#664e48"/>
