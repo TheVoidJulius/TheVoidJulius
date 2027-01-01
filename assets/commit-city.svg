@@ -48,7 +48,6 @@
   <line x1="89.0" y1="374.5" x2="416.4" y2="563.5" stroke="#493935" stroke-width=".8"/>
   <line x1="167.0" y1="329.5" x2="494.3" y2="518.5" stroke="#493935" stroke-width=".8"/>
   <line x1="244.9" y1="284.5" x2="572.3" y2="473.5" stroke="#493935" stroke-width=".8"/>
-  <polygon points="37.6,433.0 50.1,440.2 62.5,433.0 50.1,425.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="53.2,442.0 65.6,449.2 78.1,442.0 65.6,434.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="68.8,451.0 81.2,458.2 93.7,451.0 81.2,443.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="84.4,460.0 96.8,467.2 109.3,460.0 96.8,452.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
@@ -413,6 +412,7 @@
   <polygon points="349.4,289.0 361.8,296.2 374.3,289.0 361.8,281.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="364.9,298.0 377.4,305.2 389.9,298.0 377.4,290.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="22.0,424.0 34.5,431.2 46.9,424.0 34.5,416.8" fill="#372c29"/>
+  <polygon points="37.6,433.0 50.1,440.2 62.5,433.0 50.1,425.8" fill="#372c29"/>
   <text x="832" y="44" class="mono" font-size="12" letter-spacing="3" fill="url(#foilC)" text-anchor="end">COMMIT CITY · 2027</text>
   <text x="832" y="76" font-size="24" font-weight="800" fill="#dad5d0" text-anchor="end">The city I built this year</text>
   <text x="832" y="96" class="mono" font-size="10" fill="#6c534c" text-anchor="end">one tower per day · dashed lots = days to come</text>
