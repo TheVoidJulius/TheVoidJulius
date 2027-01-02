@@ -48,7 +48,6 @@
   <line x1="89.0" y1="374.5" x2="416.4" y2="563.5" stroke="#493935" stroke-width=".8"/>
   <line x1="167.0" y1="329.5" x2="494.3" y2="518.5" stroke="#493935" stroke-width=".8"/>
   <line x1="244.9" y1="284.5" x2="572.3" y2="473.5" stroke="#493935" stroke-width=".8"/>
-  <polygon points="53.2,442.0 65.6,449.2 78.1,442.0 65.6,434.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="68.8,451.0 81.2,458.2 93.7,451.0 81.2,443.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="84.4,460.0 96.8,467.2 109.3,460.0 96.8,452.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="99.9,469.0 112.4,476.2 124.9,469.0 112.4,461.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
@@ -412,13 +411,15 @@
   <polygon points="349.4,289.0 361.8,296.2 374.3,289.0 361.8,281.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="364.9,298.0 377.4,305.2 389.9,298.0 377.4,290.8" fill="none" stroke="#503e3a" stroke-dasharray="2 2"/>
   <polygon points="22.0,424.0 34.5,431.2 46.9,424.0 34.5,416.8" fill="#372c29"/>
-  <polygon points="37.6,433.0 50.1,440.2 62.5,433.0 50.1,425.8" fill="#372c29"/>
+  <g transform="translate(37.6 433.0)"><g><animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1" keyTimes="0;0.014;1" dur="3.2s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;.2 .8 .3 1"/><polygon points="0.0,0.0 12.5,7.2 12.5,-232.8 0.0,-240.0" fill="#7f615a"/><polygon points="12.5,7.2 24.9,0.0 24.9,-240.0 12.5,-232.8" fill="#a78572"/><polygon points="0.0,-240.0 12.5,-232.8 24.9,-240.0 12.5,-247.2" fill="#deaa56"/><line x1="6.2" y1="-0.4" x2="6.2" y2="-231.4" stroke="#cec7c3" stroke-width="1.6" stroke-dasharray="2 3" opacity=".55"/><line x1="18.7" y1="-0.4" x2="18.7" y2="-231.4" stroke="#e4e0da" stroke-width="1.6" stroke-dasharray="2 3" opacity=".55"/></g></g><title>2 on 2027-01-02</title>
+  <polygon points="53.2,442.0 65.6,449.2 78.1,442.0 65.6,434.8" fill="#372c29"/>
+  <line x1="50.1" y1="193.0" x2="50.1" y2="182.0" stroke="#bbb2b0" stroke-width="1"/><circle cx="50.1" cy="181.0" r="2.2" fill="#ae443d"><animate attributeName="opacity" values="1;.15;1" dur="1.4s" begin="0.0s" repeatCount="indefinite"/></circle>
   <text x="832" y="44" class="mono" font-size="12" letter-spacing="3" fill="url(#foilC)" text-anchor="end">COMMIT CITY · 2027</text>
   <text x="832" y="76" font-size="24" font-weight="800" fill="#dad5d0" text-anchor="end">The city I built this year</text>
   <text x="832" y="96" class="mono" font-size="10" fill="#6c534c" text-anchor="end">one tower per day · dashed lots = days to come</text>
-  <g transform="translate(632 122)"><rect width="200" height="38" rx="10" fill="#24201f" stroke="#493935"/><text x="14" y="24" class="mono" font-size="9" letter-spacing="1.6" fill="#8a6c64">CONTRIBUTIONS</text><text x="186" y="26" class="mono" font-size="17" font-weight="700" fill="url(#foilC)" text-anchor="end">0</text></g>
-  <g transform="translate(632 168)"><rect width="200" height="38" rx="10" fill="#24201f" stroke="#493935"/><text x="14" y="24" class="mono" font-size="9" letter-spacing="1.6" fill="#8a6c64">ACTIVE DAYS</text><text x="186" y="26" class="mono" font-size="17" font-weight="700" fill="url(#foilC)" text-anchor="end">0</text></g>
-  <g transform="translate(632 214)"><rect width="200" height="38" rx="10" fill="#24201f" stroke="#493935"/><text x="14" y="24" class="mono" font-size="9" letter-spacing="1.6" fill="#8a6c64">TALLEST TOWER</text><text x="186" y="26" class="mono" font-size="17" font-weight="700" fill="url(#foilC)" text-anchor="end">0</text></g>
-  <text x="832" y="276" class="mono" font-size="9.5" fill="#6c534c" text-anchor="end">tallest on Jan 1 · gold ring = today</text>
+  <g transform="translate(632 122)"><rect width="200" height="38" rx="10" fill="#24201f" stroke="#493935"/><text x="14" y="24" class="mono" font-size="9" letter-spacing="1.6" fill="#8a6c64">CONTRIBUTIONS</text><text x="186" y="26" class="mono" font-size="17" font-weight="700" fill="url(#foilC)" text-anchor="end">2</text></g>
+  <g transform="translate(632 168)"><rect width="200" height="38" rx="10" fill="#24201f" stroke="#493935"/><text x="14" y="24" class="mono" font-size="9" letter-spacing="1.6" fill="#8a6c64">ACTIVE DAYS</text><text x="186" y="26" class="mono" font-size="17" font-weight="700" fill="url(#foilC)" text-anchor="end">1</text></g>
+  <g transform="translate(632 214)"><rect width="200" height="38" rx="10" fill="#24201f" stroke="#493935"/><text x="14" y="24" class="mono" font-size="9" letter-spacing="1.6" fill="#8a6c64">TALLEST TOWER</text><text x="186" y="26" class="mono" font-size="17" font-weight="700" fill="url(#foilC)" text-anchor="end">2</text></g>
+  <text x="832" y="276" class="mono" font-size="9.5" fill="#6c534c" text-anchor="end">tallest on Jan 2 · gold ring = today</text>
   <rect width="860" height="650" rx="22" fill="url(#shineC)"/>
 </svg>
